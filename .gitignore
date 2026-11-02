@@ -1,0 +1,48 @@
+# deps
+node_modules/
+.bun/
+
+# build
+dist/
+build/
+*.tsbuildinfo
+
+# env / secrets  (NEVER commit real tokens)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+# …but the control plane's encrypted-secret-store SOURCE module is code, not a secret
+!services/control-plane/src/secrets/
+
+# scanner artifacts (raw FPR/JSON land in MinIO, not git)
+*.fpr
+*.fvdl
+scanner-artifacts/
+
+# data / infra
+pgdata/
+minio-data/
+
+# logs / os
+*.log
+.DS_Store
+data/
+services/*/data/
+
+__pycache__/
+*.pyc
+/reports/
+apps/web/dist/
+
+# local identities, credentials and tooling
+tokens*.json
+.aws/
+.claude/
+.codex/
+.agents/
+*.crt
+*.p12
+*.pfx

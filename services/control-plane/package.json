@@ -1,0 +1,33 @@
+{
+  "name": "@agentic-sast/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Control plane: connectors, hypothesis base, validation runs, strategy studio, disposition policy, live dashboard \u2014 the API + workers behind apps/web.",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "cli": "bun run src/cli.ts",
+    "seed:demo": "bun run src/cli.ts seed:demo",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@agentic-sast/adjudicator": "workspace:*",
+    "@agentic-sast/domain": "workspace:*",
+    "@agentic-sast/ingestion": "workspace:*",
+    "@agentic-sast/strategy-graph": "workspace:*",
+    "@elysiajs/swagger": "^1.1.0",
+    "drizzle-orm": "^0.36.0",
+    "elysia": "^1.1.0",
+    "postgres": "^3.4.0",
+    "@sinclair/typebox": "0.34.52"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  }
+}

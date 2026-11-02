@@ -1,0 +1,11 @@
+{
+  "name": "@agentic-sast/strategy-graph",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Composable strategy graphs: schema, node catalog, validator, cost estimator and built-in templates. Pure TypeScript — the same code validates in the browser and on the server.",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" },
+  "dependencies": { "@agentic-sast/domain": "workspace:*" },
+  "devDependencies": { "@types/bun": "latest", "typescript": "^5.6.0" }
+}

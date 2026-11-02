@@ -1,0 +1,33 @@
+{
+  "name": "agentic-sast",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agentic SAST — multi-agent triage of SAST/SCA findings (TP/FP/Inconclusive). Monorepo.",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "ingestion": "bun run --cwd services/ingestion dev",
+    "serve": "bun run --cwd services/adjudicator serve",
+    "db:generate": "bun run --cwd services/ingestion db:generate",
+    "db:migrate": "bun run --cwd services/ingestion db:migrate",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "typecheck": "bun run --cwd packages/domain typecheck && bun run --cwd packages/strategy-graph typecheck && bun run --cwd services/ingestion typecheck && bun run --cwd services/adjudicator typecheck && bun run --cwd services/control-plane typecheck && bun run --cwd apps/web typecheck",
+    "test": "bun run --cwd packages/domain test && bun run --cwd packages/strategy-graph test && bun run --cwd services/ingestion test && bun run --cwd services/adjudicator test && bun run --cwd services/control-plane test && bun run --cwd apps/web test",
+    "dev": "bun run --cwd services/control-plane dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "start": "bun run --cwd services/control-plane start",
+    "seed:demo": "bun run --cwd services/control-plane seed:demo",
+    "build": "bun run --cwd apps/web build",
+    "lint": "biome check ."
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2"
+  }
+}

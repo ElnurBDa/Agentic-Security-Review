@@ -1,0 +1,52 @@
+{
+  "name": "@agentic-sast/ingestion",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "module": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./db": "./src/db/index.ts",
+    "./schema": "./src/db/schema.ts",
+    "./queries": "./src/db/queries.ts",
+    "./auth": "./src/auth.ts",
+    "./workspace": "./src/workspace.ts",
+    "./jobs": "./src/db/jobs.ts",
+    "./pipeline": "./src/pipeline/upsert.ts",
+    "./revision": "./src/pipeline/revision.ts",
+    "./storage": "./src/storage/artifact-store.ts",
+    "./adapters/types": "./src/adapters/types.ts",
+    "./adapters/sarif": "./src/adapters/sarif.ts",
+    "./adapters/fortify-fpr": "./src/adapters/fortify-fpr.ts",
+    "./adapters/fortify-ssc": "./src/adapters/fortify-ssc.ts",
+    "./adapters/sonatype-iq": "./src/adapters/sonatype-iq.ts",
+    "./discovery": "./src/discovery/gitlab.ts"
+  },
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "cli": "bun run src/cli.ts",
+    "auth:token": "bun run src/auth-cli.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@elysiajs/swagger": "^1.1.0",
+    "drizzle-orm": "^0.36.0",
+    "elysia": "^1.1.0",
+    "fast-xml-parser": "^4.5.0",
+    "fflate": "^0.8.2",
+    "minio": "^8.0.0",
+    "postgres": "^3.4.0",
+    "@agentic-sast/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.2",
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.28.0",
+    "typescript": "^5.6.0"
+  }
+}

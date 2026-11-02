@@ -1,0 +1,451 @@
+<!doctype html>
+<!--
+  Agentic SAST analyst UI. Lineage: Elnur Badalov's Phase-0 dashboard (4ea5269 — summary cards,
+  filterable findings table, detail drawer), restyled for hardening by 5422f0b, rewritten into the
+  analyst queue + finding workspace by 92f05c8; summary cards restored, scoped server-side, after
+  that rewrite. Plain HTML/JS, no build step (docs/analyst-workflow.md#frontend).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agentic SAST — Findings</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#30363d; --fg:#e6edf3; --mut:#8b949e;
+          --crit:#f85149; --high:#ff8c42; --med:#d29922; --low:#3fb950; --info:#58a6ff; --warn-bg:#d2992218; --bad-bg:#f8514918; --ok-bg:#3fb95018; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:12px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; } header h1 a { color:inherit; text-decoration:none; }
+  header .who { margin-left:auto; color:var(--mut); font-size:13px; }
+  .banner { padding:8px 24px; font-size:13px; border-bottom:1px solid var(--line); }
+  .banner.dev { background:var(--warn-bg); color:var(--med); }
+  .wrap { padding:16px 24px; max-width:1400px; margin:0 auto; }
+  .controls { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center; }
+  /* summary cards — from the Phase-0 dashboard (4ea5269) */
+  .cards { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:6px; min-height:62px; }
+  .cards .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; min-width:110px; }
+  .cards .card .n { font-size:22px; font-weight:600; border:0; } .cards .card .l { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  button.card { text-align:left; font:inherit; color:inherit; } button.card.on { border-color:var(--info); background:#58a6ff10; }
+  .cards .sep { width:1px; background:var(--line); margin:0 4px; } .cards-note { font-size:12px; margin-bottom:14px; }
+  select, input, textarea, button { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  button { cursor:pointer; } button.primary { background:#238636; border-color:#2ea043; color:#fff; font-weight:600; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; font-size:12px; text-transform:uppercase; }
+  tbody tr { cursor:pointer; } tbody tr:hover { background:var(--panel2); } tbody tr:focus { outline:2px solid var(--info); outline-offset:-2px; }
+  tr.open-row td:first-child { box-shadow: inset 3px 0 0 var(--high); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .sev-critical{color:var(--crit);border:1px solid var(--crit)} .sev-high{color:var(--high);border:1px solid var(--high)}
+  .sev-medium{color:var(--med);border:1px solid var(--med)} .sev-low{color:var(--low);border:1px solid var(--low)} .sev-info{color:var(--info);border:1px solid var(--info)}
+  .o-supported_tp{background:#f8514922;color:var(--crit)} .o-refuted_fp{background:#3fb95022;color:var(--low)}
+  .o-inconclusive,.o-pending{background:#d2992222;color:var(--med)} .o-hardening{background:#58a6ff22;color:var(--info)}
+  .rs-unreviewed{color:var(--high);border:1px solid var(--high)} .rs-ai_assessed{color:var(--med);border:1px solid var(--med)} .rs-decided{color:var(--low);border:1px solid var(--low)}
+  .fixture { background:#a371f733; color:#d2a8ff; }
+  /* analysis-job states */
+  .js-queued{color:var(--mut);border:1px solid var(--mut)} .js-running{color:var(--info);border:1px solid var(--info)}
+  .js-succeeded{color:var(--low);border:1px solid var(--low)} .js-failed{color:var(--crit);border:1px solid var(--crit)}
+  .js-cancelled{color:var(--med);border:1px dashed var(--med)} .js-interrupted{color:var(--high);border:1px dashed var(--high)}
+  .flash { outline:2px solid var(--info); outline-offset:4px; border-radius:4px; } .src { color:var(--mut); border:1px dashed var(--mut); } .mock { background:#a371f733; color:#d2a8ff; }
+  .mut { color:var(--mut); } code, .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; }
+  code { color:var(--mut); word-break:break-all; } .tool { color:var(--info); font-size:12px; }
+  .state { padding:28px; text-align:center; color:var(--mut); border:1px dashed var(--line); border-radius:8px; }
+  .state.err { color:var(--crit); border-color:var(--crit); }
+  .ws-head h2 { margin:6px 0 4px; font-size:19px; } .ws-head .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; color:var(--mut); font-size:13px; }
+  .grid { display:grid; grid-template-columns:minmax(0,3fr) minmax(320px,2fr); gap:16px; margin-top:14px; }
+  @media (max-width:1000px) { .grid { grid-template-columns:1fr; } }
+  section.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+  section.card h3 { margin:0 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
+  .note { padding:8px 10px; border-radius:6px; font-size:13px; margin:6px 0; }
+  .note.warn { background:var(--warn-bg); color:var(--med); } .note.bad { background:var(--bad-bg); color:var(--crit); } .note.ok { background:var(--ok-bg); color:var(--low); }
+  .note.info { background:#58a6ff14; color:var(--info); }
+  pre { white-space:pre-wrap; word-break:break-word; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:10px; font-size:12px; margin:6px 0; max-height:420px; overflow:auto; }
+  .code { background:var(--bg); border:1px solid var(--line); border-radius:6px; overflow:auto; max-height:520px; margin:6px 0 12px; }
+  .code .ln { display:flex; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; white-space:pre; }
+  .code .ln .n { color:var(--mut); min-width:48px; text-align:right; padding-right:10px; user-select:none; border-right:1px solid var(--line); }
+  .code .ln .t { padding-left:10px; } .code .ln.hl { background:#f8514922; }
+  .trace-node { padding:6px 0; border-bottom:1px dashed var(--line); } .role { color:var(--info); font-weight:600; text-transform:uppercase; font-size:11px; }
+  dl.kv { display:grid; grid-template-columns:max-content 1fr; gap:4px 12px; margin:0; font-size:13px; } dl.kv dt { color:var(--mut); } dl.kv dd { margin:0; min-width:0; }
+  .opt { display:block; padding:8px 10px; border:1px solid var(--line); border-radius:6px; margin:6px 0; cursor:pointer; }
+  .opt input { margin-right:8px; } .opt small { display:block; color:var(--mut); margin-left:24px; }
+  .opt:has(input:checked) { border-color:var(--info); background:#58a6ff10; }
+  label.fld { display:block; margin:10px 0 4px; color:var(--mut); font-size:12px; text-transform:uppercase; }
+  textarea, .fullw { width:100%; } .hist { border-left:2px solid var(--line); padding:4px 0 8px 12px; margin:8px 0; }
+  .hist.cur { border-left-color:var(--low); } .hist.na { opacity:.75; }
+  details summary { cursor:pointer; color:var(--info); font-size:13px; }
+  a { color:var(--info); } .back { cursor:pointer; color:var(--info); font-size:13px; }
+  .login { max-width:460px; margin:60px auto; }
+</style>
+</head>
+<body>
+<header><h1><a href="#/">Agentic SAST</a></h1><span class="mut">Findings &amp; analyst review</span><span class="who" id="who"></span></header>
+<div id="banner"></div>
+<div class="wrap" id="main"><div class="state">Loading…</div></div>
+<script src="/ui/jobs.js"></script>
+<script>
+/* Everything from the API — scanner messages, code, rationales, model output — is untrusted text:
+   it is only ever inserted through esc(), never as markup. */
+const esc = (s) => (s ?? '').toString().replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+const OUT = { supported_tp:'Valid vulnerability', hardening:'Valid weakness — not exploitable as deployed', refuted_fp:'False positive', inconclusive:'Needs investigation', pending:'Pending human review' };
+const RES = { remediate:'Remediate', accepted_risk:'Accepted risk', deferred:'Deferred', wont_fix:"Won't fix" };
+const RS = { unreviewed:'Unreviewed', ai_assessed:'AI-assessed · needs human', decided:'Decided' };
+const sevPill = (s) => `<span class="pill sev-${esc(s)}">${esc(s)}</span>`;
+const outPill = (o) => o ? `<span class="pill o-${esc(o)}">${esc(OUT[o] || o)}</span>` : '<span class="mut">—</span>';
+const fixturePill = '<span class="pill fixture" title="Synthetic demo data — not a live scan">FIXTURE</span>';
+const sha = (s) => s ? `<code title="${esc(s)}">${esc(s.slice(0, 12))}</code>` : '<span class="mut">unknown</span>';
+const when = (d) => d ? new Date(d).toLocaleString() : '—';
+/* Source suppression / waiver is SCANNER STATE — never shown as a false positive or accepted risk
+   unless the source explicitly recorded accepted risk. */
+const srcBadge = (s) => !s ? '' : s.riskAccepted ? '<div><span class="pill src" title="Recorded as accepted risk by the source tool">risk accepted at source</span></div>'
+  : s.waived ? '<div><span class="pill src" title="Policy waiver in the source tool; reason unknown — not a decision">waived at source</span></div>'
+  : s.suppressed ? '<div><span class="pill src" title="Suppressed in the source tool; reason unknown — not a decision">suppressed at source</span></div>' : '';
+const loc = (l) => l ? (l.file ? `${l.file}${l.line ? ':' + l.line : ''}` : (l.purl || '')) : '';
+
+let token = null; try { token = sessionStorage.getItem('asast_token'); } catch {}
+let ME = null;
+const filters = { review: 'open', repo: '', severity: '', class: '', tool: '', q: '' };
+
+class ApiError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+async function api(path, opts = {}) {
+  const headers = { ...(opts.headers || {}) };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (opts.json !== undefined) { headers['content-type'] = 'application/json'; opts.body = JSON.stringify(opts.json); }
+  const res = await fetch(path, { ...opts, headers });
+  if (res.status === 401) { showLogin(); throw new ApiError(401, 'authentication required'); }
+  const ct = res.headers.get('content-type') || '';
+  const body = ct.includes('json') ? await res.json() : await res.text();
+  if (!res.ok) throw new ApiError(res.status, (body && body.error) || (typeof body === 'string' && body) || ('HTTP ' + res.status));
+  return body;
+}
+
+function showLogin(msg) {
+  $('who').textContent = '';
+  $('main').innerHTML = `<div class="login card"><section class="card"><h3>Sign in</h3>
+    <p class="mut">Paste the API token issued to you (<code>bun run auth:token</code>). It is kept for this browser tab only.</p>
+    ${msg ? `<div class="note bad">${esc(msg)}</div>` : ''}
+    <input id="tok" type="password" class="fullw" placeholder="asast_…" autocomplete="off" />
+    <p><button class="primary" id="tokGo">Sign in</button></p></section></div>`;
+  $('tokGo').onclick = () => { token = $('tok').value.trim(); try { sessionStorage.setItem('asast_token', token); } catch {} boot(); };
+}
+
+async function boot() {
+  try { ME = await api('/api/me'); } catch (e) { if (e.status !== 401) $('main').innerHTML = `<div class="state err">Cannot reach the API: ${esc(e.message)}</div>`; return; }
+  $('who').innerHTML = `${esc(ME.name)} · ${esc(ME.roles.join(', '))}${ME.mode === 'tokens' ? ' · <a href="#" id="logout">sign out</a>' : ''}`;
+  if ($('logout')) $('logout').onclick = (ev) => { ev.preventDefault(); token = null; try { sessionStorage.removeItem('asast_token'); } catch {} showLogin(); };
+  $('banner').innerHTML = ME.mode === 'dev'
+    ? '<div class="banner dev"><b>LOCAL PROTOTYPE — no authentication.</b> Every request acts as "dev-local" with access to all repositories. Not for shared use.</div>' : '';
+  route();
+}
+window.addEventListener('hashchange', () => ME && route());
+function route() {
+  const m = /^#\/f\/([0-9a-f-]{36})$/i.exec(location.hash);
+  if (m) openWorkspace(m[1]); else renderQueue();
+}
+
+// ─── queue ──────────────────────────────────────────────────────────────────
+let repos = null;
+async function renderQueue() {
+  document.title = 'Agentic SAST — Findings';
+  if (!repos) { try { repos = await api('/api/repositories'); } catch (e) { repos = []; } }
+  $('main').innerHTML = `
+    <div class="cards" id="cards" aria-live="polite"></div>
+    <div class="cards-note mut" id="cardsNote"></div>
+    <div class="controls" role="search">
+      <select id="fRepo" aria-label="Repository"><option value="">all repositories</option>${repos.map((r) => `<option value="${esc(r.id)}">${esc(r.path)}${r.fixture ? ' (fixture)' : ''} — ${r.findings}</option>`).join('')}</select>
+      <select id="fReview" aria-label="Review status">
+        <option value="open">needs human decision</option><option value="unreviewed">unreviewed (no assessment)</option>
+        <option value="ai_assessed">AI-assessed, no human decision</option><option value="decided">decided</option><option value="">all</option></select>
+      <select id="fSev" aria-label="Severity"><option value="">all severities</option><option>critical</option><option>high</option><option>medium</option><option>low</option><option>info</option></select>
+      <select id="fClass" aria-label="Class"><option value="">all classes</option><option>sast</option><option>sca</option><option>secret</option><option>iac</option><option>container</option></select>
+      <input id="fTool" placeholder="source tool (e.g. semgrep)" size="16" aria-label="Source tool" />
+      <input id="fQ" placeholder="search title / category / file" size="26" aria-label="Search" />
+      <span class="mut" id="count"></span>
+    </div>
+    <div id="rows"><div class="state">Loading findings…</div></div>`;
+  for (const [id, k] of [['fRepo','repo'],['fReview','review'],['fSev','severity'],['fClass','class'],['fTool','tool'],['fQ','q']]) {
+    const el = $(id); el.value = filters[k];
+    el.addEventListener(el.tagName === 'INPUT' ? 'change' : 'change', () => { filters[k] = el.value.trim(); loadRows(); });
+  }
+  loadRows();
+}
+/* Summary cards: computed server-side over the caller's repositories with the same filters as the
+   queue (/api/summary). Review cards ignore the review filter and severity cards the severity filter,
+   so each card's number is what the queue shows when it is clicked. */
+let sumSeq = 0;
+async function loadSummary() {
+  const seq = ++sumSeq;
+  const q = new URLSearchParams(); for (const [k, v] of Object.entries(filters)) if (v) q.set(k, v);
+  $('cards').innerHTML = '<div class="mut">Loading counts…</div>';
+  let s;
+  try { s = await api('/api/summary?' + q); }
+  catch (e) { if (seq === sumSeq) $('cards').innerHTML = `<div class="state err" style="padding:8px">Counts unavailable: ${esc(e.message)}</div>`; return; }
+  if (seq !== sumSeq) return;
+  const card = (n, label, k, v, cls = '') => `<button class="card${filters[k] === v ? ' on' : ''}" data-k="${k}" data-v="${esc(v)}" title="Show these in the queue"><div class="n ${cls}">${n}</div><div class="l">${esc(label)}</div></button>`;
+  const sev = ['critical', 'high', 'medium', 'low', 'info'].filter((x) => s.bySeverity[x]);
+  $('cards').innerHTML =
+    card(s.byReview.open, 'needs decision', 'review', 'open') + card(s.byReview.ai_assessed, 'AI-assessed', 'review', 'ai_assessed') +
+    card(s.byReview.decided, 'decided', 'review', 'decided') + card(s.byReview.open + s.byReview.decided, 'all findings', 'review', '') +
+    '<span class="sep"></span>' + (sev.length ? sev.map((x) => card(s.bySeverity[x], x, 'severity', x, 'sev-' + x)).join('') : '<div class="mut" style="align-self:center">no findings</div>');
+  for (const b of $('cards').querySelectorAll('button.card')) b.onclick = () => {
+    const k = b.dataset.k; filters[k] = filters[k] === b.dataset.v && b.dataset.v ? '' : b.dataset.v;
+    const sel = { review: 'fReview', severity: 'fSev' }[k]; if (sel) $(sel).value = filters[k];
+    loadRows();
+  };
+  $('cardsNote').textContent = `Counts cover only repositories you can access, with the current repository / class / tool / search filters${filters.severity ? ' (review cards also use the severity filter)' : ''}${filters.review ? ' (severity cards also use the review filter)' : ''}. `
+    + (s.byTool.length ? 'By source tool (a finding reported by several tools counts for each): ' + s.byTool.map((t) => `${t.tool} ${t.findings}`).join(' · ') + '. ' : '')
+    + (s.sourceSuppressed ? `${s.sourceSuppressed} suppressed or waived at source (scanner state, not a decision).` : '');
+}
+
+async function loadRows() {
+  loadSummary();
+  const q = new URLSearchParams(); for (const [k, v] of Object.entries(filters)) if (v) q.set(k, v);
+  $('rows').innerHTML = '<div class="state">Loading findings…</div>'; $('count').textContent = '';
+  let rows;
+  try { rows = await api('/api/findings?' + q); }
+  catch (e) { $('rows').innerHTML = `<div class="state err">Could not load findings: ${esc(e.message)} <button id="retry">Retry</button></div>`; if ($('retry')) $('retry').onclick = loadRows; return; }
+  $('count').textContent = `${rows.length}${rows.length >= 500 ? '+' : ''} shown`;
+  if (!rows.length) {
+    $('rows').innerHTML = `<div class="state">${filters.review === 'open' ? 'No findings need a human decision with these filters.' : 'No findings match these filters.'}${repos.length ? '' : '<br>No repositories are visible to you yet.'}</div>`;
+    return;
+  }
+  $('rows').innerHTML = `<table><thead><tr><th>Severity</th><th>Repository</th><th>Finding</th><th>Location</th><th>Source</th><th>Review status</th></tr></thead><tbody>${rows.map((f) => `
+    <tr tabindex="0" data-id="${esc(f.id)}" class="${f.reviewStatus !== 'decided' ? 'open-row' : ''}">
+      <td>${sevPill(f.severity)}</td>
+      <td><code>${esc(f.repository)}</code>${f.fixture ? ' ' + fixturePill : ''}</td>
+      <td>${esc(f.title).slice(0, 90)}<div class="mut">${esc(f.findingClass)}${f.cwe ? ' · ' + esc(f.cwe) : ''}</div></td>
+      <td><code>${esc(loc({ file: f.file, line: f.line })) || '—'}</code></td>
+      <td class="tool">${esc((f.tools || []).join(', '))}</td>
+      <td><span class="pill rs-${esc(f.reviewStatus)}">${esc(RS[f.reviewStatus])}</span>
+        ${f.decision ? `<div>${outPill(f.decision.outcome)}${f.decision.resolution ? ' <span class="mut">· ' + esc(RES[f.decision.resolution]) + '</span>' : ''}${f.decision.origin === 'import' ? ' <span class="mut">(imported)</span>' : ''}</div>`
+          : f.aiOutcome ? `<div class="mut">AI: ${esc(OUT[f.aiOutcome] || f.aiOutcome)}</div>` : ''}
+        ${srcBadge(f.sourceState)}</td>
+    </tr>`).join('')}</tbody></table>`;
+  for (const tr of $('rows').querySelectorAll('tr[data-id]')) {
+    const go = () => { location.hash = '#/f/' + tr.dataset.id; };
+    tr.onclick = go; tr.onkeydown = (ev) => { if (ev.key === 'Enter') go(); };
+  }
+}
+
+// ─── workspace ──────────────────────────────────────────────────────────────
+async function openWorkspace(id, flash) {
+  $('main').innerHTML = '<div class="state">Loading finding…</div>';
+  let w;
+  try { w = await api('/api/findings/' + id); }
+  catch (e) {
+    $('main').innerHTML = `<p class="back" onclick="location.hash='#/'">← Back to findings</p><div class="state err">${e.status === 403 ? 'You do not have access to this finding\'s repository.' : e.status === 404 ? 'Finding not found.' : 'Could not load the finding: ' + esc(e.message)}</div>`;
+    return;
+  }
+  document.title = `${w.finding.title} — Agentic SAST`;
+  const f = w.finding, r = w.repository;
+  $('main').innerHTML = `
+    <p class="back" onclick="location.hash='#/'">← Back to findings</p>
+    ${flash ? `<div class="note ok">${esc(flash)}</div>` : ''}
+    <div class="ws-head">
+      <h2>${esc(f.title)}</h2>
+      <div class="meta">${sevPill(f.severity)} <span>${esc(f.findingClass)}</span>${f.cwe ? `<span>${esc(f.cwe)}</span>` : ''}${f.category ? `<span>${esc(f.category)}</span>` : ''}
+        <code>${esc(r.path)}</code>${r.fixture ? fixturePill : ''}
+        <span class="pill rs-${esc(w.reviewStatus)}">${esc(RS[w.reviewStatus])}</span></div>
+    </div>
+    ${r.fixture ? '<div class="note info">Synthetic demo fixture — every scanner result, code window and AI output on this page is fixture data, not a live analysis.</div>' : ''}
+    ${w.stale ? '<div class="note warn">Stale: this finding is absent from the latest scan of every source that reported it. It may have been fixed — confirm before acting.</div>' : ''}
+    <div class="grid">
+      <div>
+        <section class="card"><h3>Revision &amp; provenance</h3>${provenanceHtml(w)}</section>
+        ${w.sourceTriage.length ? `<section class="card"><h3>Source triage state</h3>${triageHtml(w)}</section>` : ''}
+        <section class="card"><h3>Source code</h3><div id="src"><div class="state">Loading code…</div></div></section>
+        <section class="card"><h3>Dataflow (scan-time)</h3>${tracesHtml(w)}</section>
+        <section class="card"><h3>Scanner finding${w.scannerFindings.length > 1 ? 's (' + w.scannerFindings.length + ')' : ''}</h3>${scannerHtml(w)}</section>
+      </div>
+      <div>
+        <section class="card"><h3>Human decision</h3>${decisionSummaryHtml(w)}${ME.canDecide ? decisionFormHtml(w) : '<p class="mut">Your role is read-only (viewer).</p>'}</section>
+        ${JobsPanel.cardHtml()}
+        <section class="card"><h3>AI assessment <span class="mut" style="text-transform:none">(advisory — never a decision)</span></h3>${aiHtml(w)}</section>
+        <section class="card"><h3>Decision history</h3>${historyHtml(w)}</section>
+        <section class="card"><h3>Hand-off</h3>
+          <p class="mut">Summary with repository/commit, evidence references, assessment, review status and next steps (Markdown).</p>
+          <button id="hoCopy">Copy summary</button> <button id="hoDl">Download .md</button> <span id="hoMsg" class="mut"></span></section>
+      </div>
+    </div>`;
+  if (ME.canDecide) wireForm(w);
+  $('hoCopy').onclick = async () => {
+    try { const h = await api(`/api/findings/${f.id}/handoff?format=json`); await navigator.clipboard.writeText(h.markdown); $('hoMsg').textContent = 'Copied.'; }
+    catch (e) { $('hoMsg').textContent = 'Copy failed: ' + e.message; }
+  };
+  $('hoDl').onclick = async () => {
+    try {
+      const h = await api(`/api/findings/${f.id}/handoff?format=json`);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h.markdown], { type: 'text/markdown' }));
+      a.download = `finding-${f.id}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch (e) { $('hoMsg').textContent = 'Download failed: ' + e.message; }
+  };
+  loadSource(w);
+  JobsPanel.mount(w, () => openWorkspace(w.finding.id, 'AI analysis completed — the new assessment is shown below; your decision is unchanged.'));
+}
+
+function provenanceHtml(w) {
+  const rv = w.revision;
+  const scans = rv.scans.map((s) => `<tr><td class="tool">${esc(s.tool)}</td><td>${sha(s.commitSha)}</td><td>${esc(s.branch || '—')}</td><td class="mut">${esc(s.sourceRef || '')}</td><td class="mut">${when(s.scannedAt || s.ingestedAt)}</td></tr>`).join('');
+  return `<dl class="kv">
+      <dt>Repository</dt><dd><code>${esc(w.repository.path)}</code>${w.repository.gitlabMapped ? '' : ' <span class="mut">(not mapped to GitLab — source cannot be fetched)</span>'}</dd>
+      <dt>Scanned commit</dt><dd>${sha(rv.scannedCommit)}${rv.scannedBranch ? ` <span class="mut">on ${esc(rv.scannedBranch)}</span>` : ''}</dd>
+      <dt>Location</dt><dd><code>${esc(loc(w.finding.primaryLocation)) || '—'}</code></dd>
+      <dt>First / last seen</dt><dd>${when(w.finding.firstSeenAt)} · ${when(w.finding.lastSeenAt)}</dd></dl>
+    ${rv.note ? `<div class="note warn">${esc(rv.note)}</div>` : ''}
+    <details><summary>Scans that reported this finding (${rv.scans.length})</summary>
+      <table><thead><tr><th>Tool</th><th>Commit</th><th>Branch</th><th>Source</th><th>When</th></tr></thead><tbody>${scans}</tbody></table></details>`;
+}
+
+const REV_NOTE = {
+  pinned: ['ok', 'Code shown is the scanned commit'],
+  inferred: ['warn', 'Commit inferred from the scan time — not recorded by the scan'],
+  unpinned: ['bad', 'Code shown is the CURRENT branch tip, NOT the scanned version'],
+  'snippet-only': ['warn', 'No source could be fetched'],
+};
+async function loadSource(w) {
+  const el = $('src');
+  if (!ME.sourceEvidence) { el.innerHTML = '<div class="note warn">Source evidence is not enabled on this server (start it with <code>bun run serve</code>). Only scan-time snippets below are available.</div>'; return; }
+  let ev;
+  try { ev = await api(`/api/findings/${w.finding.id}/source`); }
+  catch (e) { el.innerHTML = `<div class="state err">Could not load source: ${esc(e.message)}</div>`; return; }
+  if (!document.body.contains(el)) return;
+  const [cls, label] = REV_NOTE[ev.revision.status] || ['warn', ev.revision.status];
+  const mismatch = ev.sameAsScanned === false ? `<div class="note bad">Evidence commit ${sha(ev.revision.resolvedSha)} differs from the scanned commit ${sha(ev.scannedCommit)}.</div>` : '';
+  const hl = new Set(); const pl = w.finding.primaryLocation;
+  const mark = (file, line) => { if (file && line) hl.add(file.replace(/\\/g, '/').replace(/^\.?\//, '') + ':' + line); };
+  mark(pl?.file, pl?.line); for (const t of w.traces) for (const n of t.nodes) mark(n.file, n.line);
+  el.innerHTML = `<div class="note ${cls}">${esc(label)}: ${ev.revision.resolvedSha ? sha(ev.revision.resolvedSha) : '<span class="mut">no commit</span>'} — <span class="mut">${esc(ev.revision.basis)}</span></div>${mismatch}
+    ${ev.available ? '' : `<div class="note warn">${esc(ev.reason || 'No source available.')}</div>`}
+    ${ev.missing.map((m) => `<div class="note bad">Not available at this revision: <code>${esc(m.file)}</code> (${esc(m.reason)}${m.detail ? ': ' + esc(m.detail) : ''})</div>`).join('')}
+    ${ev.windows.map((win) => `
+      <div class="mut mono">${esc(win.file)}:${win.fromLine}-${win.toLine}${win.pathResolution !== 'exact' ? ' · path ' + esc(win.pathResolution) : ''}</div>
+      ${win.snippetMatch === 'mismatch' ? '<div class="note bad">This code differs from the scanner\'s scan-time snippet — it changed since the scan.</div>'
+        : win.snippetMatch === 'fuzzy' ? '<div class="note warn">Partly differs from the scanner\'s scan-time snippet.</div>'
+        : win.snippetMatch === 'exact' ? '<div class="note ok">Matches the scanner\'s scan-time snippet.</div>' : ''}
+      <div class="code">${win.text.split('\n').map((l) => { const m = /^(\d+): ?(.*)$/.exec(l) || [null, '', l]; return `<div class="ln${hl.has(win.file + ':' + m[1]) ? ' hl' : ''}"><span class="n">${esc(m[1])}</span><span class="t">${esc(m[2])}</span></div>`; }).join('')}</div>`).join('')}`;
+}
+
+function triageHtml(w) {
+  return w.sourceTriage.map((t) => `<div class="note ${t.kind === 'risk_accepted' ? 'info' : 'warn'}"><b class="tool">${esc(t.tool || 'scanner')}</b>: ${esc(t.label)}${t.legacy ? ' <span class="mut">(legacy import)</span>' : ''}
+    <div class="mut">${esc(t.note)}${t.state.analysis ? ' · source analysis tag: ' + esc(t.state.analysis) : ''}${t.state.status ? ' · source status: ' + esc(t.state.status) : ''}</div></div>`).join('');
+}
+
+function tracesHtml(w) {
+  if (!w.traces.length) return '<p class="mut">No dataflow trace was reported by the scanner.</p>';
+  return `<p class="mut">Snippets below are what the scanner recorded at scan time — not fetched from the repository.</p>` + w.traces.map((t, i) => `
+    <details ${i === 0 ? 'open' : ''}><summary>Trace ${i + 1} · ${t.nodes.length} steps · ${esc(t.tool)}</summary>
+    ${t.nodes.map((n) => `<div class="trace-node"><span class="role">${esc(n.role)}</span> <code>${esc(n.file)}:${esc(n.line ?? '?')}</code>${n.note ? ' — ' + esc(n.note) : ''}${n.snippet ? `<pre>${esc(n.snippet)}</pre>` : ''}</div>`).join('')}</details>`).join('');
+}
+
+function scannerHtml(w) {
+  return w.scannerFindings.map((s) => `
+    <dl class="kv">
+      <dt>Source</dt><dd class="tool">${esc(s.tool)}</dd>
+      <dt>Rule</dt><dd><code>${esc(s.toolRuleId || '—')}</code></dd>
+      <dt>Severity</dt><dd>${sevPill(w.finding.severity)} <span class="mut">normalized · scanner: ${esc(s.severityRaw || '—')}${s.confidenceRaw != null ? ' · confidence ' + esc(s.confidenceRaw) : ''}</span></dd>
+      <dt>Location</dt><dd><code>${esc(loc(s.location)) || '—'}</code></dd>
+      <dt>Scan commit</dt><dd>${sha(s.commitSha)}</dd>
+      <dt>Tool id</dt><dd><code>${esc(s.toolFindingId || '—')}</code></dd>
+      ${s.vulnerability ? `<dt>Advisory</dt><dd>${esc(s.vulnerability.externalId)}${s.vulnerability.cvssScore != null ? ' · CVSS ' + esc(s.vulnerability.cvssScore) : ''}</dd>` : ''}
+    </dl>
+    ${s.message ? `<div class="mut" style="margin-top:6px">Scanner message (untrusted):</div><pre>${esc(s.message)}</pre>` : ''}
+    ${s.raw ? `<details><summary>Original scanner record${s.rawTruncated ? ' (truncated)' : ''}</summary><pre>${esc(s.raw)}</pre></details>` : ''}
+    <hr style="border:0;border-top:1px solid var(--line)">`).join('');
+}
+
+function decisionSummaryHtml(w) {
+  const d = w.decision;
+  if (!d) return '<div class="note warn">No human decision yet.' + (w.sourceTriage.length ? ' The source tool’s suppression / waiver is not a decision.' : '') + '</div>';
+  return `<div>${outPill(d.outcome)}${d.resolution ? ` <b>· ${esc(d.resolutionLabel)}</b>` : ''}</div>
+    <div class="mut">${d.origin === 'analyst' ? 'by ' + esc(d.actor.replace(/^user:/, '')) : 'imported from scanner audit state'} · ${when(d.createdAt)}${d.commitSha ? ' · reviewed at ' + sha(d.commitSha) : ''}</div>
+    ${d.rationale ? `<pre>${esc(d.rationale)}</pre>` : ''}
+    ${d.evidence.length ? `<div class="mut">Evidence: ${d.evidence.map((e) => `<code>${esc(e.file)}${e.line ? ':' + esc(e.line) : ''}</code>${e.note ? ' ' + esc(e.note) : ''}`).join(', ')}</div>` : ''}`;
+}
+
+function decisionFormHtml(w) {
+  const pl = w.finding.primaryLocation;
+  const opt = (v, title, sub) => `<label class="opt"><input type="radio" name="outcome" value="${v}"${w.decision?.outcome === v && w.decision.origin === 'analyst' ? ' checked' : ''}>${esc(title)}<small>${esc(sub)}</small></label>`;
+  return `<details ${w.decision ? '' : 'open'} style="margin-top:10px"><summary>${w.decision ? 'Record a new decision' : 'Record decision'}</summary>
+    <form id="dForm" autocomplete="off">
+      ${opt('supported_tp', 'Valid vulnerability', 'Technically real and exploitable as deployed.')}
+      ${opt('hardening', 'Valid weakness, not exploitable as deployed', 'Real weakness; a control or deployment fact prevents exploitation today.')}
+      ${opt('refuted_fp', 'False positive', 'The scanner is technically wrong, or context makes it safe. Not for accepted risk.')}
+      ${opt('inconclusive', 'Needs investigation', 'Insufficient evidence to decide — say what is missing.')}
+      <div id="resWrap"><label class="fld" for="dRes">What happens to this valid finding</label>
+        <select id="dRes" class="fullw"><option value="">not decided yet</option><option value="remediate">Remediate</option><option value="accepted_risk">Accepted risk (still valid)</option><option value="deferred">Deferred (still valid)</option><option value="wont_fix">Won't fix (still valid)</option></select></div>
+      <label class="fld" for="dWhy">Rationale (required)</label>
+      <textarea id="dWhy" rows="5" maxlength="8000" placeholder="Why — what in the code shows it, or what is missing"></textarea>
+      <label class="fld" for="dEv">Evidence references — one per line: path:line [note]</label>
+      <textarea id="dEv" rows="3" class="mono">${esc(pl?.file ? pl.file + (pl.line ? ':' + pl.line : '') : '')}</textarea>
+      <label class="fld" for="dSha">Commit reviewed</label>
+      <input id="dSha" class="fullw mono" value="${esc(w.revision.scannedCommit || '')}" placeholder="unknown" />
+      <div id="dErr"></div>
+      <p><button class="primary" type="submit" id="dGo">Save decision</button></p>
+    </form></details>`;
+}
+
+function wireForm(w) {
+  const form = $('dForm'); if (!form) return;
+  const sync = () => {
+    const o = form.querySelector('input[name=outcome]:checked')?.value;
+    const valid = o === 'supported_tp' || o === 'hardening';
+    $('resWrap').style.display = valid ? '' : 'none'; if (!valid) $('dRes').value = '';
+  };
+  form.querySelectorAll('input[name=outcome]').forEach((r) => r.addEventListener('change', sync)); sync();
+  if (w.decision?.origin === 'analyst' && w.decision.resolution) $('dRes').value = w.decision.resolution;
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const outcome = form.querySelector('input[name=outcome]:checked')?.value;
+    const err = (m) => { $('dErr').innerHTML = `<div class="note bad">${esc(m)}</div>`; };
+    if (!outcome) return err('Choose an outcome.');
+    const evidence = [];
+    for (const raw of $('dEv').value.split('\n').map((s) => s.trim()).filter(Boolean)) {
+      const m = /^(.+?):(\d+)(?:\s+(.*))?$/.exec(raw);
+      evidence.push(m ? { file: m[1], line: Number(m[2]), ...(m[3] ? { note: m[3] } : {}) } : { file: raw });
+    }
+    $('dGo').disabled = true;
+    try {
+      await api(`/api/findings/${w.finding.id}/decision`, { method: 'POST', json: {
+        outcome, resolution: $('dRes').value || null, rationale: $('dWhy').value, evidence,
+        commitSha: $('dSha').value.trim() || null, expectedCurrentId: w.currentDecisionId,
+      } });
+      openWorkspace(w.finding.id, 'Decision saved.');
+    } catch (e) {
+      $('dGo').disabled = false;
+      err(e.status === 409 ? e.message + ' (reload the page)' : e.message);
+    }
+  };
+}
+
+function aiHtml(w) {
+  if (!w.aiAssessments.length) return '<p class="mut">No AI assessment for this finding.</p>';
+  return w.aiAssessments.map((a, i) => `
+    <div class="hist${i === 0 ? ' cur' : ''}" id="ai-${esc(a.id)}">
+      <div>${outPill(a.outcome)}${a.confidence != null ? ` <span class="mut">confidence ${esc(a.confidence)}</span>` : ''} ${a.mock ? '<span class="pill mock">MOCK model — not a real analysis</span>' : ''}</div>
+      <div class="mut">${esc(a.decidedBy)}${a.strategy ? ' · ' + esc(a.strategy) : ''} · model ${esc(a.model)} · ${when(a.createdAt)}${a.jobId ? ' · from analysis job <code>' + esc(a.jobId.slice(0, 8)) + '</code>' : ''}</div>
+      <div class="mut">Evidence read at ${sha(a.evidenceCommit)}${a.evidenceRevision ? ' (' + esc(a.evidenceRevision.status) + ')' : ''}</div>
+      ${a.limitations.length ? `<div class="note warn"><b>Limitations</b><ul style="margin:4px 0 0 18px;padding:0">${a.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+      <div class="mut">Supporting evidence (cited, grounded):</div>
+      ${a.evidence.length ? `<div>${a.evidence.map((e) => `<code>${esc(e.file)}${e.line ? ':' + esc(e.line) : ''}</code>${e.note ? ' ' + esc(e.note) : ''}`).join('<br>')}</div>` : '<div class="mut">none</div>'}
+      <div class="mut">Counterevidence:</div>
+      ${a.counterevidence ? a.counterevidence.map((c) => `<pre>${esc(JSON.stringify(c, null, 2))}</pre>`).join('') : '<div class="mut">not recorded by this assessment (only its reasoning and cited evidence are stored)</div>'}
+      <details><summary>Reasoning</summary><pre>${esc(a.reasoning)}</pre></details>
+    </div>`).join('');
+}
+
+function historyHtml(w) {
+  if (!w.history.length) return '<p class="mut">No human decisions recorded.</p>';
+  return w.history.map((h) => `
+    <div class="hist${h.current ? ' cur' : ''}${h.notApplied ? ' na' : ''}">
+      <div>${outPill(h.outcome)}${h.resolutionLabel ? ' · ' + esc(h.resolutionLabel) : ''} ${h.current ? '<span class="pill rs-decided">current</span>' : h.notApplied ? '<span class="mut">not applied</span>' : '<span class="mut">superseded</span>'}</div>
+      <div class="mut">${h.origin === 'analyst' ? esc(h.actor.replace(/^user:/, '')) : 'scanner import' + (h.actor && h.actor.startsWith('import:') ? ' (' + esc(h.actor.slice(7)) + ')' : '')} · ${when(h.createdAt)}${h.commitSha ? ' · ' + sha(h.commitSha) : ''}</div>
+      ${h.notApplied ? `<div class="mut">${esc(h.notApplied)}</div>` : ''}
+      ${h.legacySourceState ? '<div class="mut">legacy import of a source ' + esc(h.legacySourceState) + ' state — scanner state, not a decision</div>' : ''}
+      ${h.rationale ? `<details><summary>Rationale</summary><pre>${esc(h.rationale)}</pre></details>` : ''}
+    </div>`).join('');
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "@agentic-sast/adjudicator",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "module": "src/index.ts",
+  "scripts": {
+    "cli": "bun run src/cli.ts",
+    "serve": "bun run src/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agentic-sast/ingestion": "workspace:*",
+    "@agentic-sast/domain": "workspace:*",
+    "@agentic-sast/strategy-graph": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  },
+  "exports": {
+    "./composer": "./src/composer/index.ts",
+    "./jobs": "./src/product/jobs.ts",
+    "./runner": "./src/core/runner.ts",
+    "./strategies": "./src/strategies/index.ts",
+    "./models": "./src/core/models.ts",
+    "./disposition": "./src/disposition/dispatch.ts",
+    "./demo": "./src/product/demo-dataset.ts",
+    "./fixture": "./src/product/fixture.ts",
+    "./source-evidence": "./src/product/source-evidence.ts",
+    "./metrics": "./src/experiment/metrics.ts",
+    "./spend-guard": "./src/benchmark/spend-guard.ts"
+  }
+}

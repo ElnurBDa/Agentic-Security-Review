@@ -1,0 +1,10 @@
+{
+  "name": "@agentic-sast/domain",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared, dependency-free domain vocabulary (severities, outcomes, roles, statuses) for the server and the web app.",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" },
+  "devDependencies": { "@types/bun": "latest", "typescript": "^5.6.0" }
+}
