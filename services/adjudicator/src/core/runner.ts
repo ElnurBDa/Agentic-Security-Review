@@ -8,7 +8,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { writeStrategyResult, writeVerdict } from "@agentic-sast/ingestion/queries";
+import { writeStrategyResult, writeVerdict } from "@agentic-security-review/ingestion/queries";
 import { buildCase, defaultSourceClient, makeFetcher, normalizePath, type BuildDeps, type CasePacket } from "../evidence.ts";
 import { citationsTrusted } from "../provenance.ts";
 import { isCommitted, type Outcome } from "../agents/schema.ts";

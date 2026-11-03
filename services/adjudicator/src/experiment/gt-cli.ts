@@ -8,7 +8,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   listGroundTruth, logEvalRun, randomOpenFindings, readBatch, reviewSheetRows, sampleHumanFpFindings, upsertGroundTruthLabel,
-} from "@agentic-sast/ingestion/queries";
+} from "@agentic-security-review/ingestion/queries";
 import {
   cohenKappa, computeEval, consensus, groupKeyOf, parseLabelSheet, SHEET_COLUMNS, splitOf, toCsv,
   type EvalTruth, type GtLabel, type ReviewerLabel,

@@ -7,10 +7,10 @@
  * admin approved it), and the dispatcher's own refusal checks pass.
  */
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { type AnalystDecisionInput, findingDetail, recordAnalystDecision } from "@agentic-sast/ingestion/queries";
-import { executeDisposition, planDisposition, provenanceOf, type DispositionPlan } from "@agentic-sast/adjudicator/disposition";
-import type { DispositionMode, DispositionState } from "@agentic-sast/domain";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { type AnalystDecisionInput, findingDetail, recordAnalystDecision } from "@agentic-security-review/ingestion/queries";
+import { executeDisposition, planDisposition, provenanceOf, type DispositionPlan } from "@agentic-security-review/adjudicator/disposition";
+import type { DispositionMode, DispositionState } from "@agentic-security-review/domain";
 import { getSettings } from "../settings/service.ts";
 import type { SecretStore } from "../secrets/store.ts";
 import { DEFAULT_POLICY, evaluatePolicy, type PolicyRule, type PolicySpec, type VerdictFacts } from "./policy.ts";

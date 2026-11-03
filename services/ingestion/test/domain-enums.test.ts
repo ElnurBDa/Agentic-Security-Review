@@ -1,6 +1,6 @@
-/** The web app reads enums from @agentic-sast/domain at runtime; they must equal the Postgres enums. */
+/** The web app reads enums from @agentic-security-review/domain at runtime; they must equal the Postgres enums. */
 import { expect, test } from "bun:test";
-import * as D from "@agentic-sast/domain";
+import * as D from "@agentic-security-review/domain";
 import { decidedBy, findingClass, jobStatus, normalizedSeverity, verdictOutcome, verdictResolution } from "../src/db/schema.ts";
 
 test("domain vocabulary matches the database enums", () => {

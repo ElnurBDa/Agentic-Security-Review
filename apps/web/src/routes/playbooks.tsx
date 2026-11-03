@@ -1,4 +1,4 @@
-import { SEVERITIES } from "@agentic-sast/domain";
+import { SEVERITIES } from "@agentic-security-review/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, Copy, FilePlus2, Plus, Save, Star, Trash2 } from "lucide-react";
@@ -8,9 +8,10 @@ import { toast } from "sonner";
 import { SeverityBadge, StrategyChip } from "@/entities";
 import { useCan, useMeta } from "@/features/session/hooks";
 import { playbooksQuery, strategiesQuery } from "@/features/validation/queries";
+import { YamlPane } from "@/features/yaml/yaml-pane";
 import { api, errorMessage, unwrap } from "@/shared/api/client";
 import { cn } from "@/shared/lib/cn";
-import { Badge, Button, Card, CardContent, Checkbox, ErrorState, Input, Label, PageHeader, Select, Skeleton } from "@/shared/ui";
+import { Badge, Button, Card, CardContent, Checkbox, ErrorState, Input, Label, PageHeader, Segmented, Select, Skeleton } from "@/shared/ui";
 
 export const Route = createFileRoute("/playbooks")({ component: Playbooks });
 
@@ -35,13 +36,23 @@ function Playbooks() {
   const [rules, setRules] = useState<Rule[]>([]);
   const [fallback, setFallback] = useState<{ strategy: string; model?: string }>({ strategy: "c1-tiered" });
   const [name, setName] = useState("");
+  const [desc, setDesc] = useState("");
+  const [view, setView] = useState<"form" | "yaml">("form");
   useEffect(() => {
     if (cur) {
       setRules(cur.rules as Rule[]);
       setFallback(cur.fallback as never);
       setName(cur.name);
+      setDesc(cur.description ?? "");
     }
   }, [cur]);
+  const applyYaml = (parsed: unknown) => {
+    const p = (parsed ?? {}) as { name?: unknown; description?: unknown; rules?: unknown; fallback?: unknown };
+    if (typeof p.name === "string") setName(p.name);
+    if (typeof p.description === "string") setDesc(p.description);
+    if (Array.isArray(p.rules)) setRules(p.rules as Rule[]);
+    if (p.fallback && typeof p.fallback === "object") setFallback(p.fallback as { strategy: string; model?: string });
+  };
   const editable = !!cur && !cur.builtIn && can.admin;
   const strategyOptions = useMemo(
     () => [
@@ -58,7 +69,7 @@ function Playbooks() {
   const save = useMutation({
     mutationFn: () =>
       unwrap(
-        api.api.playbooks({ key: cur!.key }).put({ name, description: cur!.description ?? undefined, rules: rules as never, fallback }),
+        api.api.playbooks({ key: cur!.key }).put({ name, description: desc || undefined, rules: rules as never, fallback }),
       ),
     onSuccess: () => {
       toast.success(t("common.saved"));
@@ -206,7 +217,30 @@ function Playbooks() {
                     ) : null}
                   </div>
                 </div>
-                {cur.builtIn ? <p className="text-xs text-muted-foreground">{t("playbooks.builtInHint")}</p> : null}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Segmented<"form" | "yaml">
+                    value={view}
+                    onValueChange={setView}
+                    options={[
+                      { value: "form", label: t("yaml.form") },
+                      { value: "yaml", label: t("yaml.yaml") },
+                    ]}
+                  />
+                  {cur.builtIn ? <p className="text-xs text-muted-foreground">{t("playbooks.builtInHint")}</p> : null}
+                </div>
+                {view === "yaml" ? (
+                  <YamlPane
+                    key={`${cur.key}:yaml`}
+                    editable={editable}
+                    value={
+                      editable
+                        ? { name, description: desc || undefined, rules, fallback }
+                        : { key: cur.key, name: cur.name, description: cur.description, rules: cur.rules, fallback: cur.fallback }
+                    }
+                    onValidChange={applyYaml}
+                  />
+                ) : (
+                  <>
                 <div>
                   <Label>{t("playbooks.rules")}</Label>
                   <ol className="mt-2 space-y-2">
@@ -356,6 +390,8 @@ function Playbooks() {
                     )}
                   </div>
                 </div>
+                  </>
+                )}
               </CardContent>
             </Card>
           ) : null}

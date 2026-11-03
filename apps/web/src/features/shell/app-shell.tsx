@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("nav.openMenu")} onClick={() => setMobileNav(true)}>
             <MenuIcon />
           </Button>
-          <Link to="/" className="lg:hidden" aria-label="Agentic SAST">
+          <Link to="/" className="lg:hidden" aria-label="Agentic Security Review">
             <Logo withText={false} />
           </Link>
           <button

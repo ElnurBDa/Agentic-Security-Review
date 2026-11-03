@@ -1,8 +1,8 @@
 /** Playbook persistence. Built-in playbooks are seeded once; the default is a single flagged row. */
 import { and, eq, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { BUILTIN_KEYS } from "@agentic-sast/strategy-graph";
-import { isGraphStrategyKey, KNOWN_MODELS } from "@agentic-sast/domain";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { BUILTIN_KEYS } from "@agentic-security-review/strategy-graph";
+import { isGraphStrategyKey, KNOWN_MODELS } from "@agentic-security-review/domain";
 import { ALTERNATIVE_PLAYBOOKS, DEFAULT_PLAYBOOK, type PlaybookRule, type PlaybookSpec } from "./resolve.ts";
 
 export type Playbook = typeof schema.playbook.$inferSelect;

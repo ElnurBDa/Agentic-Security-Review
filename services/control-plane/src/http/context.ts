@@ -7,8 +7,8 @@ import { Elysia } from "elysia";
 import {
   authenticate, canAccessRepo, csrfViolation, CSRF_HEADER, hasRole, repoScope,
   type AuthConfig, type Principal, type Role,
-} from "@agentic-sast/ingestion/auth";
-import { findingRepository, repositoryPaths } from "@agentic-sast/ingestion/queries";
+} from "@agentic-security-review/ingestion/auth";
+import { findingRepository, repositoryPaths } from "@agentic-security-review/ingestion/queries";
 
 export type SetStatus = { status?: number | string };
 export interface ApiError { error: string; detail?: unknown }

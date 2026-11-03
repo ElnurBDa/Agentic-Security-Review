@@ -91,7 +91,7 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle(
       )}
     >
       <div className={cn("flex h-14 items-center border-b border-border", collapsed ? "justify-center" : "px-4")}>
-        <Link to="/" aria-label="Agentic SAST — dashboard">
+        <Link to="/" aria-label="Agentic Security Review — dashboard">
           <Logo withText={!collapsed} />
         </Link>
       </div>

@@ -1,12 +1,12 @@
 /**
  * Composed strategies (design rule): parity with the hand-written modules + the runtime-registration seam.
  *
- * Parity: every `exact` template from @agentic-sast/strategy-graph, compiled, must make the SAME
+ * Parity: every `exact` template from @agentic-security-review/strategy-graph, compiled, must make the SAME
  * model calls (role, label, prompt) and return the SAME outcome / confidence / citations /
  * reasoning as its module — under several scripted behaviours that drive every branch.
  */
 import { describe, expect, test } from "bun:test";
-import { BUILTIN_STRATEGIES, linear, templateOf } from "@agentic-sast/strategy-graph";
+import { BUILTIN_STRATEGIES, linear, templateOf } from "@agentic-security-review/strategy-graph";
 import { compileGraph, registerComposedStrategy, registeredComposedKeys, syncComposedStrategies, unregisterComposedStrategy } from "../src/composer/index.ts";
 import { ALL_KEYS, STRATEGIES, getStrategy, listStrategies } from "../src/strategies/index.ts";
 import { runCore } from "../src/core/runner.ts";

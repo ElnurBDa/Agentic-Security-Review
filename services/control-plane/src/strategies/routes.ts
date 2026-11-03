@@ -1,6 +1,6 @@
 /** /api/strategies — catalog, Strategy Studio (validate, drafts, duplicate), benchmark gate, promotion. */
 import { Elysia, t } from "elysia";
-import { validateGraph, NODE_KINDS_CATALOG, PALETTE } from "@agentic-sast/strategy-graph";
+import { validateGraph, NODE_KINDS_CATALOG, PALETTE } from "@agentic-security-review/strategy-graph";
 import { audit } from "../audit.ts";
 import type { Deps } from "../deps.ts";
 import { actorOf, deny, guard, scopeOf, withAuth, type SetStatus } from "../http/context.ts";

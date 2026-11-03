@@ -5,15 +5,15 @@
  */
 import { t } from "elysia";
 import { Value } from "@sinclair/typebox/value";
-import type { FindingClass } from "@agentic-sast/domain";
-import { persistParsedScan, type IngestStats } from "@agentic-sast/ingestion/pipeline";
-import { withRevision } from "@agentic-sast/ingestion/revision";
-import { makeArtifactStore } from "@agentic-sast/ingestion/storage";
-import { SarifAdapter } from "@agentic-sast/ingestion/adapters/sarif";
-import { FortifyFprAdapter } from "@agentic-sast/ingestion/adapters/fortify-fpr";
-import { FortifySscAdapter, SscClient } from "@agentic-sast/ingestion/adapters/fortify-ssc";
-import { IqClient, SonatypeIqAdapter } from "@agentic-sast/ingestion/adapters/sonatype-iq";
-import type { CanonicalObservation, ParsedScan } from "@agentic-sast/ingestion/adapters/types";
+import type { FindingClass } from "@agentic-security-review/domain";
+import { persistParsedScan, type IngestStats } from "@agentic-security-review/ingestion/pipeline";
+import { withRevision } from "@agentic-security-review/ingestion/revision";
+import { makeArtifactStore } from "@agentic-security-review/ingestion/storage";
+import { SarifAdapter } from "@agentic-security-review/ingestion/adapters/sarif";
+import { FortifyFprAdapter } from "@agentic-security-review/ingestion/adapters/fortify-fpr";
+import { FortifySscAdapter, SscClient } from "@agentic-security-review/ingestion/adapters/fortify-ssc";
+import { IqClient, SonatypeIqAdapter } from "@agentic-security-review/ingestion/adapters/sonatype-iq";
+import type { CanonicalObservation, ParsedScan } from "@agentic-security-review/ingestion/adapters/types";
 import { ConfigError, type ConnectorDefinition, type PushMeta, type SyncContext, type SyncResult } from "./types.ts";
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -33,7 +33,7 @@ async function persistAll(scans: ParsedScan[], ctx?: SyncContext, store = false)
   return out;
 }
 
-const ciSnippet = (o: { endpoint: string; tokenVar: string }, artifact: string, contentType: string) => `agentic-sast-push:
+const ciSnippet = (o: { endpoint: string; tokenVar: string }, artifact: string, contentType: string) => `agentic-security-review-push:
   stage: .post
   image: curlimages/curl:latest
   script:
@@ -207,7 +207,7 @@ export const HypothesisPush = t.Object({
 });
 
 const agentic: ConnectorDefinition = {
-  key: "agentic-reviewer", name: "Agentic code reviewer (Phase 2)", vendor: "Agentic SAST", mode: "agentic", category: "agentic",
+  key: "agentic-reviewer", name: "Agentic code reviewer (Phase 2)", vendor: "Agentic Security Review", mode: "agentic", category: "agentic",
   classes: ["sast", "secret", "iac"], status: "preview", monogram: "AI",
   description: "The Phase-2 recon→review chain generates hypotheses from code and pushes them here; they enter the same Hypothesis Base and are validated like any scanner's findings.",
   fields: [

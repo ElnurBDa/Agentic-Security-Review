@@ -8,7 +8,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { db } from "@agentic-sast/ingestion/db";
+import { db } from "@agentic-security-review/ingestion/db";
 import { makeApp } from "../../ingestion/src/index.ts";
 import { persistParsedScan } from "../../ingestion/src/pipeline/upsert.ts";
 import { adjudicateFinding } from "../src/core/runner.ts";

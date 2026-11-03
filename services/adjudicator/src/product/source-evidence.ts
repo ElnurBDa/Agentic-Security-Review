@@ -9,8 +9,8 @@
  * every other repository from GitLab with the service token. Authorization happens before this is
  * called (ingestion src/index.ts).
  */
-import { findingDetail } from "@agentic-sast/ingestion/queries";
-import type { SourceEvidence, SourceEvidenceProvider } from "@agentic-sast/ingestion/workspace";
+import { findingDetail } from "@agentic-security-review/ingestion/queries";
+import type { SourceEvidence, SourceEvidenceProvider } from "@agentic-security-review/ingestion/workspace";
 import { buildCase, defaultSourceClient } from "../evidence.ts";
 import type { SourceClient } from "../provenance.ts";
 import { fixtureSourceClient } from "./fixture.ts";

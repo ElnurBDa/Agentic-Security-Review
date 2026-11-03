@@ -4,7 +4,7 @@
  * benchmark is missing (so FP-agreement can become real precision/recall) and tells over-flagging
  * apart from catching an under-triaged issue.
  */
-import { findingsMeta, humanVerdictOutcomes, readBatch } from "@agentic-sast/ingestion/queries";
+import { findingsMeta, humanVerdictOutcomes, readBatch } from "@agentic-security-review/ingestion/queries";
 
 export async function spotcheckBatch(batchLabel: string): Promise<string> {
   const rows = (await readBatch(batchLabel)) as any[];

@@ -6,14 +6,14 @@
  *
  * Execution walks one path from `start` to a `verdict` (gates choose a branch). Node semantics are
  * written to match the modules exactly — the parity tests in test/composer.test.ts run every
- * `exact` template from @agentic-sast/strategy-graph against its module under a scripted LLM.
+ * `exact` template from @agentic-security-review/strategy-graph against its module under a scripted LLM.
  *
  * Imports from the frozen paths are read-only; no frozen file is modified (pre-registration).
  */
-import { atOrAboveSeverity, GRAPH_STRATEGY_PREFIX, type Severity } from "@agentic-sast/domain";
+import { atOrAboveSeverity, GRAPH_STRATEGY_PREFIX, type Severity } from "@agentic-security-review/domain";
 import {
   NODE_KINDS_CATALOG, validateGraph, type GraphEdge, type GraphNode, type NodeParams, type StrategyGraph,
-} from "@agentic-sast/strategy-graph";
+} from "@agentic-security-review/strategy-graph";
 import type { AhCase, AvAssessment, Citation, Outcome } from "../agents/schema.ts";
 import {
   adjudicate, ahArgue, asResult, avAssess, classifyDirect, debateRounds, majority, panelVote, stanceToOutcome,

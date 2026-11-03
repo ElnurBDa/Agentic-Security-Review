@@ -1,8 +1,8 @@
 {
-  "name": "agentic-sast",
+  "name": "agentic-security-review",
   "version": "0.0.0",
   "private": true,
-  "description": "Agentic SAST — multi-agent triage of SAST/SCA findings (TP/FP/Inconclusive). Monorepo.",
+  "description": "Agentic Security Review — multi-agent triage of SAST/SCA findings (TP/FP/Inconclusive). Monorepo.",
   "workspaces": [
     "packages/*",
     "services/*",

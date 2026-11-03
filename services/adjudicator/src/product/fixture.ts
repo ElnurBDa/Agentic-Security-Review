@@ -16,7 +16,7 @@
  */
 import { persistParsedScan } from "../../../ingestion/src/pipeline/upsert.ts";
 import type { CanonicalObservation, ParsedScan } from "../../../ingestion/src/adapters/types.ts";
-import { patchRepositoryMetadata, findingsOfRepository } from "@agentic-sast/ingestion/queries";
+import { patchRepositoryMetadata, findingsOfRepository } from "@agentic-security-review/ingestion/queries";
 import type { FileResult, SourceClient } from "../provenance.ts";
 import { sha256 } from "../provenance.ts";
 import { demoSourceClient, isDemoProject } from "./demo-dataset.ts";

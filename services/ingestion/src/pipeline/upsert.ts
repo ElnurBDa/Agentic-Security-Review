@@ -69,7 +69,7 @@ export async function recordHumanVerdict(findingId: string, hv: HumanVerdict, ac
     if (lastImport?.outcome === hv.outcome && (lastImport.reasoning ?? null) === (hv.reasoning ?? null)) return false;
     await db.insert(verdict).values({
       findingId, outcome: hv.outcome, decidedBy: "human", reasoning: hv.reasoning, actor, superseded: true,
-      provenance: { notApplied: "an analyst decision recorded in agentic-sast is current" },
+      provenance: { notApplied: "an analyst decision recorded in agentic-security-review is current" },
     });
     return false;
   }

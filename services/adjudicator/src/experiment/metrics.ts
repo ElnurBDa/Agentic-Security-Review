@@ -3,7 +3,7 @@
  * ground truth, the strategy×strategy agreement matrix, and a cross-model comparison restricted to
  * the finding_ids × strategies that ALL compared batches share (apples-to-apples).
  */
-import { humanVerdictOutcomes, readBatch } from "@agentic-sast/ingestion/queries";
+import { humanVerdictOutcomes, readBatch } from "@agentic-security-review/ingestion/queries";
 
 export interface StratMetric {
   strategy: string; n: number; tp: number; fp: number; hard: number; inc: number; errs: number;

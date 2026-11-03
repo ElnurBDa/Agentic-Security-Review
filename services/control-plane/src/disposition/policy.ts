@@ -6,7 +6,7 @@
  */
 import {
   atOrAboveSeverity, type AgentOutcome, type DispositionAction, type FindingClass, type Severity,
-} from "@agentic-sast/domain";
+} from "@agentic-security-review/domain";
 
 export type Source = "fortify-ssc" | "sonatype-iq" | "oss" | "unknown";
 

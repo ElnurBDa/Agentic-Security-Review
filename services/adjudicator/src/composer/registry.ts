@@ -12,7 +12,7 @@
  *     `experiment --strategies all` and the OWASP batches never pick up a composed strategy.
  * When the freeze lifts, replace this with a first-class `registerStrategy` hook in the registry.
  */
-import { GRAPH_STRATEGY_PREFIX } from "@agentic-sast/domain";
+import { GRAPH_STRATEGY_PREFIX } from "@agentic-security-review/domain";
 import { ALL_KEYS, STRATEGIES } from "../strategies/index.ts";
 import type { Strategy } from "../core/types.ts";
 import { compileGraph, type ComposedDefinition } from "./compile.ts";

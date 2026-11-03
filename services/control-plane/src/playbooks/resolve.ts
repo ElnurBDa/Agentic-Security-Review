@@ -3,8 +3,8 @@
  * wins, then the fallback. Pure — no I/O — so the run planner, the preview endpoint and the tests
  * share one implementation.
  */
-import { canAccessRepo } from "@agentic-sast/ingestion/auth";
-import type { FindingClass, Severity } from "@agentic-sast/domain";
+import { canAccessRepo } from "@agentic-security-review/ingestion/auth";
+import type { FindingClass, Severity } from "@agentic-security-review/domain";
 
 export interface RouteTarget { strategy: string; model?: string }
 

@@ -1,8 +1,8 @@
 /** /api/disposition (policy, mode, kill switch, actions) and /api/review (the human-in-the-loop queue). */
 import { Elysia, t } from "elysia";
-import { hasRole } from "@agentic-sast/ingestion/auth";
-import { DecisionError } from "@agentic-sast/ingestion/queries";
-import { DISPOSITION_ACTIONS, DISPOSITION_STATES } from "@agentic-sast/domain";
+import { hasRole } from "@agentic-security-review/ingestion/auth";
+import { DecisionError } from "@agentic-security-review/ingestion/queries";
+import { DISPOSITION_ACTIONS, DISPOSITION_STATES } from "@agentic-security-review/domain";
 import { audit } from "../audit.ts";
 import type { Deps } from "../deps.ts";
 import { actorOf, deny, findingGuard, guard, isUuid, scopeOf, withAuth, type SetStatus } from "../http/context.ts";

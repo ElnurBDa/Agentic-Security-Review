@@ -5,7 +5,7 @@
  * warnings are shown in the studio but do not block. The server re-validates every graph it
  * stores or executes — the browser copy is for instant feedback only.
  */
-import { AGENT_OUTCOMES, AGENT_ROLES, type AgentRole, SEVERITIES } from "@agentic-sast/domain";
+import { AGENT_OUTCOMES, AGENT_ROLES, type AgentRole, SEVERITIES } from "@agentic-security-review/domain";
 import { BUILTIN_BY_KEY } from "./builtins.ts";
 import { DEFAULT_RUN_DEFAULTS, NODE_KINDS_CATALOG, type RunDefaults } from "./catalog.ts";
 import {

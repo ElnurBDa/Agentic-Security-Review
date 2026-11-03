@@ -158,7 +158,7 @@ export function planDisposition(
   // SSC crops long audit comments; keep it to a concise one-liner (first sentence). Full reasoning lives
   // in the adjudicator ledger / strategy_result. Used by every route (the "in any case → comment" rule).
   const firstSentence = (sv.reasoning ?? "").trim().split(/(?<=[.!?])\s+/)[0] ?? "";
-  const comment = `Agentic SAST: ${sv.outcome} (conf ${sv.confidence.toFixed(2)}). ${firstSentence.slice(0, 160)}`;
+  const comment = `Agentic Security Review: ${sv.outcome} (conf ${sv.confidence.toFixed(2)}). ${firstSentence.slice(0, 160)}`;
 
   // Tag-only SSC annotation (Analysis tag + comment, NEVER suppressed) for a valid/unclear finding. Returns
   // the fields to spread onto the plan; empty off-SSC or for an outcome with no tag (refuted_fp closes instead).

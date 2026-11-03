@@ -9,7 +9,7 @@
  *   bench:owasp-report  [--batch <label>] [--mock]
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { currentDatabaseName, findingsOfRepository, listGroundTruth, patchRepositoryMetadata, readBatch, upsertGroundTruthLabel } from "@agentic-sast/ingestion/queries";
+import { currentDatabaseName, findingsOfRepository, listGroundTruth, patchRepositoryMetadata, readBatch, upsertGroundTruthLabel } from "@agentic-security-review/ingestion/queries";
 import {
   OWASP_PROJECT_ID, OWASP_REVIEWER, benchMarkdown, benchMetrics, coverageOf, localCorpusSource, mapFinding, parseExpected,
   prepareCorpus, readJson, selectPilot, singleLabelCategories, type CorpusManifest, type Coverage, type MappedFinding,

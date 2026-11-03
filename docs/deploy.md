@@ -17,7 +17,7 @@ is the fastest way to explore with synthetic data and no credentials.
 ## Container
 
 ```bash
-docker build -t agentic-sast .
+docker build -t agentic-security-review .
 ```
 
 The image supports `server`, `worker`, `migrate` and `seed-demo`. It includes no benchmark archives.

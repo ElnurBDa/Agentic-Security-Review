@@ -1,4 +1,4 @@
-# Agentic SAST
+# Agentic Security Review
 
 Multi-agent triage for application-security findings. Normalize scanner results into a
 persistent **Hypothesis Base**, validate them against source evidence, and give analysts a

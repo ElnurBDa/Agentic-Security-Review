@@ -18,7 +18,7 @@ export function Logo({ className, withText = true }: { className?: string; withT
       </svg>
       {withText ? (
         <span className="leading-tight">
-          <span className="block text-[15px] font-semibold tracking-[-0.01em]">Agentic SAST</span>
+          <span className="block text-[15px] font-semibold tracking-[-0.01em]">Agentic Security Review</span>
           <span className="block text-[11px] text-muted-foreground">control plane</span>
         </span>
       ) : null}

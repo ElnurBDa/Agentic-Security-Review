@@ -1,6 +1,6 @@
 /** StrategyGraph ⇄ React Flow. Positions are presentation only; templates without them get a dagre layout. */
 
-import type { GraphEdge, GraphNode, NodeKind, Port, StrategyGraph } from "@agentic-sast/strategy-graph";
+import type { GraphEdge, GraphNode, NodeKind, Port, StrategyGraph } from "@agentic-security-review/strategy-graph";
 import dagre from "@dagrejs/dagre";
 import type { Edge, Node } from "@xyflow/react";
 

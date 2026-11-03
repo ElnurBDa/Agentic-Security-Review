@@ -5,13 +5,13 @@
  * decisions win); experiment / benchmark runs write ONLY strategy_result under the run's batch label.
  */
 import { and, count, desc, eq, inArray, ne, notExists, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { sampleHumanFpStratified, sampleHumanFpFindings } from "@agentic-sast/ingestion/queries";
-import { BUILTIN_BY_KEY, validateGraph, type StrategyGraph } from "@agentic-sast/strategy-graph";
-import { isGraphStrategyKey, type RunMode } from "@agentic-sast/domain";
-import { getStrategy } from "@agentic-sast/adjudicator/strategies";
-import { DEFAULT_CAPS } from "@agentic-sast/adjudicator/models";
-import { capsFor } from "@agentic-sast/adjudicator/composer";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { sampleHumanFpStratified, sampleHumanFpFindings } from "@agentic-security-review/ingestion/queries";
+import { BUILTIN_BY_KEY, validateGraph, type StrategyGraph } from "@agentic-security-review/strategy-graph";
+import { isGraphStrategyKey, type RunMode } from "@agentic-security-review/domain";
+import { getStrategy } from "@agentic-security-review/adjudicator/strategies";
+import { DEFAULT_CAPS } from "@agentic-security-review/adjudicator/models";
+import { capsFor } from "@agentic-security-review/adjudicator/composer";
 import type { ControlPlaneConfig } from "../config.ts";
 import { resolveExecution, resolveExecutionMeta, roleModelsFor, type ExecutionModel } from "../models.ts";
 import { getPlaybook, specOf } from "../playbooks/service.ts";

@@ -16,7 +16,7 @@ const SECURITY_HEADERS = { "x-content-type-options": "nosniff", "referrer-policy
 export function staticRoutes(dist: string | null) {
   const app = new Elysia();
   if (!dist || !existsSync(join(dist, "index.html"))) {
-    return app.get("/", () => new Response(`<!doctype html><meta charset="utf-8"><title>Agentic SAST</title><body style="font:16px system-ui;padding:3rem;background:#0f0d0c;color:#f3ebe7"><h1>Agentic SAST control plane</h1><p>The web app is not built. Run <code>bun run --cwd apps/web build</code>, or use the API at <a style="color:#ff6b5b" href="/swagger">/swagger</a>.</p></body>`, { headers: { "content-type": "text/html; charset=utf-8" } }));
+    return app.get("/", () => new Response(`<!doctype html><meta charset="utf-8"><title>Agentic Security Review</title><body style="font:16px system-ui;padding:3rem;background:#0f0d0c;color:#f3ebe7"><h1>Agentic Security Review control plane</h1><p>The web app is not built. Run <code>bun run --cwd apps/web build</code>, or use the API at <a style="color:#ff6b5b" href="/swagger">/swagger</a>.</p></body>`, { headers: { "content-type": "text/html; charset=utf-8" } }));
   }
   const index = () => new Response(Bun.file(join(dist, "index.html")), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...SECURITY_HEADERS } });
   return app

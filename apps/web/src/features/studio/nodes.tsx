@@ -1,6 +1,6 @@
 /** Canvas node renderers — one look per category, ports as handles (gate: yes / no). */
 
-import { NODE_KINDS_CATALOG, type NodeKind } from "@agentic-sast/strategy-graph";
+import { NODE_KINDS_CATALOG, type NodeKind } from "@agentic-security-review/strategy-graph";
 import { Handle, type NodeProps, Position } from "@xyflow/react";
 import { type Brain, CircleDot, Flag, Gavel, GitFork, Layers, MessagesSquare, Repeat, Scale, Sparkles, Swords, Users } from "lucide-react";
 import { memo } from "react";

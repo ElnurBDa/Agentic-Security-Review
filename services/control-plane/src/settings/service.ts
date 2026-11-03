@@ -3,7 +3,7 @@
  * switch starts ENGAGED, so nothing is written to a scanner until an admin releases it (design rule).
  */
 import { eq } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
+import { db, schema } from "@agentic-security-review/ingestion/db";
 
 export interface AppSettings {
   /** Engaged = no live write to any source of record, whatever the policy says. */

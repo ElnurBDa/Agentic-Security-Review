@@ -4,8 +4,8 @@
  * first message is `resync` so a (re)connecting client refetches whatever it shows.
  */
 import { Elysia } from "elysia";
-import type { AuthConfig, Principal } from "@agentic-sast/ingestion/auth";
-import type { LiveEvent } from "@agentic-sast/domain";
+import type { AuthConfig, Principal } from "@agentic-security-review/ingestion/auth";
+import type { LiveEvent } from "@agentic-security-review/domain";
 import { guard, scopeOf, withAuth } from "../http/context.ts";
 import type { EventBus } from "./bus.ts";
 

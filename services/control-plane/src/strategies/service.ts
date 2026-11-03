@@ -5,11 +5,11 @@
  * runs; production needs a passing benchmark on the labelled FP set AND an admin promotion.
  */
 import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { BUILTIN_STRATEGIES, validateGraph, type StrategyGraph } from "@agentic-sast/strategy-graph";
-import { GRAPH_STRATEGY_PREFIX, type StrategyStatus } from "@agentic-sast/domain";
-import { getStrategy } from "@agentic-sast/adjudicator/strategies";
-import { syncComposedStrategies } from "@agentic-sast/adjudicator/composer";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { BUILTIN_STRATEGIES, validateGraph, type StrategyGraph } from "@agentic-security-review/strategy-graph";
+import { GRAPH_STRATEGY_PREFIX, type StrategyStatus } from "@agentic-security-review/domain";
+import { getStrategy } from "@agentic-security-review/adjudicator/strategies";
+import { syncComposedStrategies } from "@agentic-security-review/adjudicator/composer";
 import { getSettings, type AppSettings } from "../settings/service.ts";
 
 const { strategyDef, strategyDefVersion, benchmarkSnapshot, analysisJob } = schema;

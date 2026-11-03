@@ -9,11 +9,11 @@
       },
     },
     "apps/web": {
-      "name": "@agentic-sast/web",
+      "name": "@agentic-security-review/web",
       "version": "0.1.0",
       "dependencies": {
-        "@agentic-sast/domain": "workspace:*",
-        "@agentic-sast/strategy-graph": "workspace:*",
+        "@agentic-security-review/domain": "workspace:*",
+        "@agentic-security-review/strategy-graph": "workspace:*",
         "@dagrejs/dagre": "^1",
         "@elysiajs/eden": "^1.4",
         "@fontsource-variable/inter": "^5",
@@ -38,9 +38,10 @@
         "shiki": "^3",
         "sonner": "^2",
         "tailwind-merge": "^3",
+        "yaml": "^2",
       },
       "devDependencies": {
-        "@agentic-sast/control-plane": "workspace:*",
+        "@agentic-security-review/control-plane": "workspace:*",
         "@tailwindcss/vite": "^4",
         "@tanstack/router-plugin": "^1",
         "@testing-library/dom": "^10",
@@ -59,7 +60,7 @@
       },
     },
     "packages/domain": {
-      "name": "@agentic-sast/domain",
+      "name": "@agentic-security-review/domain",
       "version": "0.0.0",
       "devDependencies": {
         "@types/bun": "latest",
@@ -67,10 +68,10 @@
       },
     },
     "packages/strategy-graph": {
-      "name": "@agentic-sast/strategy-graph",
+      "name": "@agentic-security-review/strategy-graph",
       "version": "0.0.0",
       "dependencies": {
-        "@agentic-sast/domain": "workspace:*",
+        "@agentic-security-review/domain": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "latest",
@@ -78,12 +79,12 @@
       },
     },
     "services/adjudicator": {
-      "name": "@agentic-sast/adjudicator",
+      "name": "@agentic-security-review/adjudicator",
       "version": "0.0.0",
       "dependencies": {
-        "@agentic-sast/domain": "workspace:*",
-        "@agentic-sast/ingestion": "workspace:*",
-        "@agentic-sast/strategy-graph": "workspace:*",
+        "@agentic-security-review/domain": "workspace:*",
+        "@agentic-security-review/ingestion": "workspace:*",
+        "@agentic-security-review/strategy-graph": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "latest",
@@ -91,13 +92,13 @@
       },
     },
     "services/control-plane": {
-      "name": "@agentic-sast/control-plane",
+      "name": "@agentic-security-review/control-plane",
       "version": "0.1.0",
       "dependencies": {
-        "@agentic-sast/adjudicator": "workspace:*",
-        "@agentic-sast/domain": "workspace:*",
-        "@agentic-sast/ingestion": "workspace:*",
-        "@agentic-sast/strategy-graph": "workspace:*",
+        "@agentic-security-review/adjudicator": "workspace:*",
+        "@agentic-security-review/domain": "workspace:*",
+        "@agentic-security-review/ingestion": "workspace:*",
+        "@agentic-security-review/strategy-graph": "workspace:*",
         "@elysiajs/swagger": "^1.1.0",
         "@sinclair/typebox": "0.34.52",
         "drizzle-orm": "^0.36.0",
@@ -110,10 +111,10 @@
       },
     },
     "services/ingestion": {
-      "name": "@agentic-sast/ingestion",
+      "name": "@agentic-security-review/ingestion",
       "version": "0.0.0",
       "dependencies": {
-        "@agentic-sast/domain": "workspace:*",
+        "@agentic-security-review/domain": "workspace:*",
         "@elysiajs/swagger": "^1.1.0",
         "drizzle-orm": "^0.36.0",
         "elysia": "^1.1.0",
@@ -133,17 +134,17 @@
   "packages": {
     "@adobe/css-tools": ["@adobe/css-tools@4.5.0", "", {}, "sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q=="],
 
-    "@agentic-sast/adjudicator": ["@agentic-sast/adjudicator@workspace:services/adjudicator"],
+    "@agentic-security-review/adjudicator": ["@agentic-security-review/adjudicator@workspace:services/adjudicator"],
 
-    "@agentic-sast/control-plane": ["@agentic-sast/control-plane@workspace:services/control-plane"],
+    "@agentic-security-review/control-plane": ["@agentic-security-review/control-plane@workspace:services/control-plane"],
 
-    "@agentic-sast/domain": ["@agentic-sast/domain@workspace:packages/domain"],
+    "@agentic-security-review/domain": ["@agentic-security-review/domain@workspace:packages/domain"],
 
-    "@agentic-sast/ingestion": ["@agentic-sast/ingestion@workspace:services/ingestion"],
+    "@agentic-security-review/ingestion": ["@agentic-security-review/ingestion@workspace:services/ingestion"],
 
-    "@agentic-sast/strategy-graph": ["@agentic-sast/strategy-graph@workspace:packages/strategy-graph"],
+    "@agentic-security-review/strategy-graph": ["@agentic-security-review/strategy-graph@workspace:packages/strategy-graph"],
 
-    "@agentic-sast/web": ["@agentic-sast/web@workspace:apps/web"],
+    "@agentic-security-review/web": ["@agentic-security-review/web@workspace:apps/web"],
 
     "@asamuzakjp/css-color": ["@asamuzakjp/css-color@3.2.0", "", { "dependencies": { "@csstools/css-calc": "^2.1.3", "@csstools/css-color-parser": "^3.0.9", "@csstools/css-parser-algorithms": "^3.0.4", "@csstools/css-tokenizer": "^3.0.3", "lru-cache": "^10.4.3" } }, "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw=="],
 
@@ -1216,6 +1217,8 @@
     "xmlchars": ["xmlchars@2.2.0", "", {}, "sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw=="],
 
     "yallist": ["yallist@3.1.1", "", {}, "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="],
+
+    "yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
 
     "zhead": ["zhead@2.2.4", "", {}, "sha512-8F0OI5dpWIA5IGG5NHUg9staDwz/ZPxZtvGVf01j7vHqSyZ0raHY+78atOVxRqb73AotX22uV1pXt3gYSstGag=="],
 

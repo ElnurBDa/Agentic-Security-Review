@@ -3,7 +3,7 @@
  * false-alarm rate, inconclusive rate, cost) + a strategy×strategy agreement matrix + CSV.
  * Honest about the ground-truth limitation: all human labels are FP, so there is no TP-recall.
  */
-import { humanVerdictOutcomes, readBatch } from "@agentic-sast/ingestion/queries";
+import { humanVerdictOutcomes, readBatch } from "@agentic-security-review/ingestion/queries";
 
 interface M { n: number; tp: number; fp: number; hard: number; inc: number; knownFp: number; fpOnFp: number; tpOnFp: number; incOnFp: number; tokens: number; ms: number; calls: number; errs: number }
 

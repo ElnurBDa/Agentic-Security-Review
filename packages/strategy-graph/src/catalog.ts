@@ -3,7 +3,7 @@
  * renders generically) and how to derive the agent roles and model calls it costs. Adding a node
  * kind = one entry here + one executor in services/adjudicator/src/composer/nodes.ts.
  */
-import { AGENT_OUTCOMES, type AgentRole, SEVERITIES } from "@agentic-sast/domain";
+import { AGENT_OUTCOMES, type AgentRole, SEVERITIES } from "@agentic-security-review/domain";
 import { BUILTIN_BY_KEY } from "./builtins.ts";
 import type { CallRange, GraphNode, NodeKind, Port } from "./types.ts";
 

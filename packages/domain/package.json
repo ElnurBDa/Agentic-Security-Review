@@ -1,5 +1,5 @@
 {
-  "name": "@agentic-sast/domain",
+  "name": "@agentic-security-review/domain",
   "version": "0.0.0",
   "private": true,
   "type": "module",

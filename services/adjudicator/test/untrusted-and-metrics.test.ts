@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { fenceUntrusted, UNTRUSTED_TAG } from "../src/evidence.ts";
 import * as P from "../src/agents/prompts.ts";
 import { scoreBatch } from "../src/experiment/metrics.ts";
-import { currentVerdict, isAcceptedRiskLabel } from "@agentic-sast/ingestion/queries";
+import { currentVerdict, isAcceptedRiskLabel } from "@agentic-security-review/ingestion/queries";
 import { runCore } from "../src/core/runner.ts";
 import { makeCase, scriptedCtx, verdict } from "./helpers.ts";
 

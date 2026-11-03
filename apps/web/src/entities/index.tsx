@@ -3,7 +3,7 @@
  * every page). Colour is never the only signal: every outcome / severity also carries an icon or
  * a glyph, and full text for assistive tech.
  */
-import type { AgentRole, ConnectorStatus, DispositionState, JobStatus, Outcome, RunStatus, Severity } from "@agentic-sast/domain";
+import type { AgentRole, ConnectorStatus, DispositionState, JobStatus, Outcome, RunStatus, Severity } from "@agentic-security-review/domain";
 import {
   AlertOctagon,
   Ban,

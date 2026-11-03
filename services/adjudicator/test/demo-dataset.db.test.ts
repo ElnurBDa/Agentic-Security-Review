@@ -1,7 +1,7 @@
 /** The demo dataset ingests cleanly and produces grounded, VARIED offline-mock verdicts. */
 import { beforeAll, describe, expect, test } from "bun:test";
 import { persistParsedScan } from "../../ingestion/src/pipeline/upsert.ts";
-import { findingsOfRepository, patchRepositoryMetadata } from "@agentic-sast/ingestion/queries";
+import { findingsOfRepository, patchRepositoryMetadata } from "@agentic-security-review/ingestion/queries";
 import { DEMO_REPOS, demoProjectId, demoScans, DEMO_COMMIT, demoSourceClient } from "../src/product/demo-dataset.ts";
 import { fixtureSourceClient } from "../src/product/fixture.ts";
 import { adjudicateFinding } from "../src/core/runner.ts";

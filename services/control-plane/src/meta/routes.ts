@@ -1,7 +1,7 @@
 /** /api/meta (capabilities the UI adapts to), /api/settings (admin), /api/audit (admin). */
 import { Elysia, t } from "elysia";
-import { hasRole } from "@agentic-sast/ingestion/auth";
-import { paidExecutionState } from "@agentic-sast/adjudicator/jobs";
+import { hasRole } from "@agentic-security-review/ingestion/auth";
+import { paidExecutionState } from "@agentic-security-review/adjudicator/jobs";
 import { listAudit } from "../audit.ts";
 import type { Deps } from "../deps.ts";
 import { fullCatalog } from "../models.ts";
@@ -9,7 +9,7 @@ import { actorOf, guard, withAuth } from "../http/context.ts";
 import { getSettings, setSetting } from "../settings/service.ts";
 import { createModel, createProvider, deleteModel, deleteProvider, listModels, listProviders, RegistryError, updateProvider } from "../settings/registry.ts";
 import { audit } from "../audit.ts";
-import { db } from "@agentic-sast/ingestion/db";
+import { db } from "@agentic-security-review/ingestion/db";
 import { sql } from "drizzle-orm";
 
 export const VERSION = "0.1.0";

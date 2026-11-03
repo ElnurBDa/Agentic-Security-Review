@@ -12,14 +12,14 @@
  * (`bun run src/cli.ts worker`). SIGINT/SIGTERM: stop claiming, wait for the current job (grace),
  * exit; an unfinished job is recovered from its expired lease on the next start.
  */
-import { serve } from "@agentic-sast/ingestion";
-import { loadAuthConfig } from "@agentic-sast/ingestion/auth";
+import { serve } from "@agentic-security-review/ingestion";
+import { loadAuthConfig } from "@agentic-security-review/ingestion/auth";
 import { makeSourceEvidenceProvider } from "./product/source-evidence.ts";
 import { planAssessment, startWorker } from "./product/jobs.ts";
 
 const mock = process.env.LLM_PROVIDER === "mock";
 const workerOn = mock && process.env.ANALYSIS_WORKER !== "off";
-if (!mock) console.log("[agentic-sast] analysis jobs disabled: only offline mock execution is enabled (set LLM_PROVIDER=mock)");
+if (!mock) console.log("[agentic-security-review] analysis jobs disabled: only offline mock execution is enabled (set LLM_PROVIDER=mock)");
 
 serve({
   auth: loadAuthConfig(),
@@ -30,7 +30,7 @@ serve({
 if (workerOn) {
   const w = startWorker({ pollMs: Number(process.env.ANALYSIS_POLL_MS ?? 1000) });
   const shutdown = async (sig: string) => {
-    console.log(`[agentic-sast] ${sig}: stopping the worker (grace 30 s)…`);
+    console.log(`[agentic-security-review] ${sig}: stopping the worker (grace 30 s)…`);
     await w.stop(30_000);
     process.exit(0);
   };

@@ -4,7 +4,7 @@
  * this module only decides availability on THIS server and substitutes the offline mock — openly,
  * recorded on the run and every job — when paid execution is disabled.
  */
-import { KNOWN_MODELS, type ModelInfo } from "@agentic-sast/domain";
+import { KNOWN_MODELS, type ModelInfo } from "@agentic-security-review/domain";
 import type { ControlPlaneConfig } from "./config.ts";
 import { registryCatalog, resolveCustomModel, type ResolvedConnection } from "./settings/registry.ts";
 

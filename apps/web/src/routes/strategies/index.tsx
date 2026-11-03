@@ -1,4 +1,4 @@
-import { emptyGraph, templateOf } from "@agentic-sast/strategy-graph";
+import { emptyGraph, templateOf } from "@agentic-security-review/strategy-graph";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Brain, Plus } from "lucide-react";

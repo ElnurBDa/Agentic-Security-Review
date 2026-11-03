@@ -83,7 +83,7 @@ export function makeApp(opts: AppOptions) {
     guard(p, set, "ingest") ?? (canAccessRepo(p!, repo) ? null : deny(set, 403, "no ingest access to this repository"));
 
   const app = new Elysia()
-    .use(opts.swagger === false ? new Elysia() : swagger({ documentation: { info: { title: "Agentic SAST — Ingestion", version: "0.2.0" }, tags: [] } }))
+    .use(opts.swagger === false ? new Elysia() : swagger({ documentation: { info: { title: "Agentic Security Review — Ingestion", version: "0.2.0" }, tags: [] } }))
     .derive(({ headers }) => ({ principal: authenticate(opts.auth, headers.authorization, headers.cookie) }))
     // cookie-authenticated writes must carry the CSRF header (bearer / dev requests are unaffected)
     .onBeforeHandle(({ request, principal, headers, set }) => {
@@ -334,7 +334,7 @@ export function serve(opts: AppOptions) {
   const port = Number(process.env.PORT ?? 3000);
   const hostname = opts.auth.mode === "dev" ? "127.0.0.1" : (process.env.HOST ?? "0.0.0.0");
   makeApp(opts).listen({ port, hostname });
-  console.log(`[agentic-sast] listening on http://${hostname}:${port}  (docs: /swagger)  auth=${opts.auth.mode}${opts.auth.mode === "dev" ? " — LOCAL PROTOTYPE, NO AUTHENTICATION" : ""}  source-evidence=${opts.sourceEvidence ? "on" : "off"}`);
+  console.log(`[agentic-security-review] listening on http://${hostname}:${port}  (docs: /swagger)  auth=${opts.auth.mode}${opts.auth.mode === "dev" ? " — LOCAL PROTOTYPE, NO AUTHENTICATION" : ""}  source-evidence=${opts.sourceEvidence ? "on" : "off"}`);
 }
 
 if (import.meta.main) serve({ auth: loadAuthConfig() });

@@ -16,7 +16,7 @@ import { adjudicateFinding } from "./core/runner.ts";
 import { runExperiment } from "./experiment/runner.ts";
 import { reportBatch } from "./experiment/report.ts";
 import { spotcheckBatch } from "./experiment/spotcheck.ts";
-import { readBatch, findingDetail, currentDatabaseName } from "@agentic-sast/ingestion/queries";
+import { readBatch, findingDetail, currentDatabaseName } from "@agentic-security-review/ingestion/queries";
 import { FIXTURE_REPO, fixtureSourceClient, seedFixture } from "./product/fixture.ts";
 import { startWorker } from "./product/jobs.ts";
 import { provenanceOf, planDisposition, executeDisposition, DEFAULT_NO_AUTO_CLOSE_FLOOR, type Severity } from "./disposition/dispatch.ts";

@@ -14,7 +14,7 @@ import { Elysia, t } from "elysia";
 import {
   authenticate, clearSessionCookie, cookieValue, DEV_PRINCIPAL, issueSession, principalForToken, principalFromGroups, sessionCookie,
   DEFAULT_SESSION_TTL_MS, type OidcSettings, type Principal,
-} from "@agentic-sast/ingestion/auth";
+} from "@agentic-security-review/ingestion/auth";
 import { audit } from "../audit.ts";
 import type { Deps } from "../deps.ts";
 import { deny, withAuth } from "../http/context.ts";
@@ -105,7 +105,7 @@ export function authRoutes(deps: Deps) {
       const info = (await infoRes.json()) as { sub: string; name?: string; nickname?: string; preferred_username?: string; email?: string; groups?: string[] };
       const username = info.preferred_username ?? info.nickname;
       const p = principalFromGroups({ id: username ?? info.sub, name: info.name ?? username ?? info.sub, email: info.email, username, groups: info.groups ?? [] }, auth.oidc);
-      if (!p.roles.length) { await audit(`user:${p.id}`, "auth.oidc-denied", "principal", p.id, { groups: info.groups ?? [] }); return deny(set, 403, "your GitLab groups grant no access to Agentic SAST — ask an administrator"); }
+      if (!p.roles.length) { await audit(`user:${p.id}`, "auth.oidc-denied", "principal", p.id, { groups: info.groups ?? [] }); return deny(set, 403, "your GitLab groups grant no access to Agentic Security Review — ask an administrator"); }
       await audit(`user:${p.id}`, "auth.oidc-login", "principal", p.id, { roles: p.roles });
       set.headers["set-cookie"] = sessionCookie(issueSession(p, auth.sessionSecret, ttl), { ttlMs: ttl, secure: config.secureCookies });
       set.status = 302; set.headers.location = safeReturn(tx.returnTo);

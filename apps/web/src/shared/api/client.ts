@@ -6,7 +6,7 @@
  * Cookie sessions + the CSRF header the server requires on cookie-authenticated writes.
  */
 
-import type { App } from "@agentic-sast/control-plane";
+import type { App } from "@agentic-security-review/control-plane";
 import { treaty } from "@elysiajs/eden";
 
 const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost";

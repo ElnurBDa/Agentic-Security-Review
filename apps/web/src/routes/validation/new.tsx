@@ -1,4 +1,4 @@
-import type { RunMode } from "@agentic-sast/domain";
+import type { RunMode } from "@agentic-security-review/domain";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check, ChevronLeft, ChevronRight, FlaskConical, Rocket, Route as RouteIcon, Sparkles, X } from "lucide-react";

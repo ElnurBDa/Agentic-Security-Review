@@ -10,6 +10,7 @@
 import { loadConfig } from "./config.ts";
 import { makeControlPlane, makeDeps } from "./app.ts";
 import { seedDefaults } from "./seed.ts";
+import { syncGitlabEnv } from "./connectors/service.ts";
 import { hydrateGatewayEnv } from "./settings/registry.ts";
 import { startWorkers } from "./workers.ts";
 
@@ -18,6 +19,7 @@ const deps = makeDeps(config);
 await deps.bus.start();
 await seedDefaults();
 if (await hydrateGatewayEnv(config.secrets)) console.log("[control-plane] built-in gateway models use a configured gateway connection (no LLM_API_KEY in env)");
+if (await syncGitlabEnv(deps.secrets)) console.log("[control-plane] source fetching uses the GitLab connector's stored token (no GITLAB_TOKEN in env)");
 const app = makeControlPlane(deps).listen({ port: config.port, hostname: config.host });
 console.log(`[control-plane] http://${config.host}:${config.port}  auth=${config.auth.mode}${config.auth.mode === "dev" ? " (LOCAL PROTOTYPE — NO AUTHENTICATION)" : ""}  web=${config.webDist ?? "off"}  secrets=${deps.secrets.available ? "on" : "off"}  paid=${config.paid.enabled ? "on" : "off"}`);
 const stopWorkers = await startWorkers(config, deps.secrets, deps.bus);

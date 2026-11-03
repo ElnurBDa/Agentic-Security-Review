@@ -5,7 +5,7 @@
  * "comparison"). Per-strategy config (E2 model split, E3 temperature, variant knobs) is injected here.
  * `estimate` prices a run from measured per-cell costs WITHOUT calling any model.
  */
-import { sampleHumanFpFindings, sampleHumanFpStratified, openSastFindings, sampleDiverseFindings, readBatch } from "@agentic-sast/ingestion/queries";
+import { sampleHumanFpFindings, sampleHumanFpStratified, openSastFindings, sampleDiverseFindings, readBatch } from "@agentic-security-review/ingestion/queries";
 import { adjudicateFinding, type AdjudicateDeps } from "../core/runner.ts";
 import { DEFAULT_CAPS } from "../core/models.ts";
 import { getStrategy } from "../strategies/index.ts";

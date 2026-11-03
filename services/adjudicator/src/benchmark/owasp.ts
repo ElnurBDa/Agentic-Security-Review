@@ -100,8 +100,8 @@ export async function prepareCorpus(o: { benchRepo: string; commit: string; out:
     await mkdir(dirname(join(o.out, p)), { recursive: true });
     await writeFile(join(o.out, p), clean);
   }
-  const fixed = { GIT_AUTHOR_NAME: "agentic-sast-eval", GIT_AUTHOR_EMAIL: "eval@agentic-sast.invalid", GIT_AUTHOR_DATE: "2000-01-01T00:00:00Z",
-    GIT_COMMITTER_NAME: "agentic-sast-eval", GIT_COMMITTER_EMAIL: "eval@agentic-sast.invalid", GIT_COMMITTER_DATE: "2000-01-01T00:00:00Z" };
+  const fixed = { GIT_AUTHOR_NAME: "agentic-security-review-eval", GIT_AUTHOR_EMAIL: "eval@agentic-security-review.invalid", GIT_AUTHOR_DATE: "2000-01-01T00:00:00Z",
+    GIT_COMMITTER_NAME: "agentic-security-review-eval", GIT_COMMITTER_EMAIL: "eval@agentic-security-review.invalid", GIT_COMMITTER_DATE: "2000-01-01T00:00:00Z" };
   await git(o.out, ["init", "-q", "-b", "main"]);
   await git(o.out, ["config", "core.autocrlf", "false"]);
   await git(o.out, ["add", "-A"]);

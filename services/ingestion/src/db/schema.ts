@@ -14,7 +14,7 @@ import {
 import { relations, sql } from "drizzle-orm";
 import {
   CONNECTOR_STATUSES, DISPOSITION_MODES, DISPOSITION_STATES, RUN_MODES, RUN_STATUSES, STRATEGY_STATUSES, SYNC_STATUSES,
-} from "@agentic-sast/domain";
+} from "@agentic-security-review/domain";
 
 // ─── JSON column shapes ──────────────────────────────────────────────────────
 export type FindingLocation = {
@@ -336,7 +336,7 @@ export const analysisJob = pgTable("analysis_job", {
 
 // ═══ control plane (connectors · strategies · runs · disposition · dashboard) ═════════════════
 // See docs/architecture.md#control-plane and decisions design rule–design rule. Enum values come from
-// @agentic-sast/domain — the single runtime source the web app also reads.
+// @agentic-security-review/domain — the single runtime source the web app also reads.
 
 export const connectorStatus = pgEnum("connector_status", CONNECTOR_STATUSES);
 export const syncStatus = pgEnum("sync_status", SYNC_STATUSES);

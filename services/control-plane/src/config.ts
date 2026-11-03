@@ -3,7 +3,7 @@
  * that is passed down explicitly (no module reads process.env on its own except the frozen
  * adjudicator, which keeps its own variables). Fails closed: missing auth / weak keys refuse to start.
  */
-import { loadAuthConfig, type AuthConfig } from "@agentic-sast/ingestion/auth";
+import { loadAuthConfig, type AuthConfig } from "@agentic-security-review/ingestion/auth";
 import { resolve } from "node:path";
 
 export interface ControlPlaneConfig {

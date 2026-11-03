@@ -11,7 +11,7 @@
  * code window (citation grounding); `makeFetcher` powers the bounded ctx.fetchCode at the same
  * revision.
  */
-import { findingDetail, isStaleFinding } from "@agentic-sast/ingestion/queries";
+import { findingDetail, isStaleFinding } from "@agentic-security-review/ingestion/queries";
 import {
   gitlabSourceClient, resolveRevision, sha256, snippetMatch,
   type EvidenceProvenance, type SourceClient, type WindowProvenance,

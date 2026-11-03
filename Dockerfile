@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
-# Agentic SAST control plane — ONE image: API + web app + workers (modes: server | worker | migrate | seed-demo).
+# Agentic Security Review control plane — ONE image: API + web app + workers (modes: server | worker | migrate | seed-demo).
 #
-#   docker build -t agentic-sast .
-#   docker run -p 3000:3000 --env-file .env agentic-sast            # server (+ in-process workers)
-#   docker run --env-file .env agentic-sast worker                  # worker-only replica
-#   docker run --env-file .env agentic-sast migrate                 # apply database migrations
+#   docker build -t agentic-security-review .
+#   docker run -p 3000:3000 --env-file .env agentic-security-review            # server (+ in-process workers)
+#   docker run --env-file .env agentic-security-review worker                  # worker-only replica
+#   docker run --env-file .env agentic-security-review migrate                 # apply database migrations
 #
 # BUN_IMAGE may be overridden for an operator-managed mirror.
 ARG BUN_IMAGE=oven/bun:1.4.2-alpine
@@ -35,10 +35,10 @@ COPY --from=build /app/packages packages
 COPY --from=build /app/services services
 COPY --from=build /app/apps/web/dist apps/web/dist
 COPY --from=build /app/apps/web/package.json apps/web/package.json
-COPY scripts/docker-entrypoint.sh /usr/local/bin/agentic-sast
-RUN chmod +x /usr/local/bin/agentic-sast && mkdir -p /app/services/control-plane/data && chown -R bun:bun /app/services/control-plane/data
+COPY scripts/docker-entrypoint.sh /usr/local/bin/agentic-security-review
+RUN chmod +x /usr/local/bin/agentic-security-review && mkdir -p /app/services/control-plane/data && chown -R bun:bun /app/services/control-plane/data
 USER bun
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3000/health >/dev/null || exit 1
-ENTRYPOINT ["agentic-sast"]
+ENTRYPOINT ["agentic-security-review"]
 CMD ["server"]

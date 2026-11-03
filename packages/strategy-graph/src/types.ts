@@ -5,7 +5,7 @@
  * decision candidate — so the semantics of each step match the hand-written strategies exactly
  * (see services/adjudicator/src/composer and its parity tests).
  */
-import type { AgentOutcome, AgentRole, Severity } from "@agentic-sast/domain";
+import type { AgentOutcome, AgentRole, Severity } from "@agentic-security-review/domain";
 
 export const GRAPH_SCHEMA_VERSION = 1 as const;
 

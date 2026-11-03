@@ -3,7 +3,7 @@
  * assessments stay on the analyst API (/api/findings/:id…, services/ingestion) — one source of truth.
  */
 import { Elysia, t } from "elysia";
-import { REVIEW_FILTERS, type ReviewFilter } from "@agentic-sast/ingestion/queries";
+import { REVIEW_FILTERS, type ReviewFilter } from "@agentic-security-review/ingestion/queries";
 import type { Deps } from "../deps.ts";
 import { findingGuard, guard, scopeOf, withAuth } from "../http/context.ts";
 import { hypothesisActivity, hypothesisFacets, listHypotheses, type HypothesisFilter, type SortKey } from "./queries.ts";

@@ -1,7 +1,7 @@
 /** /api/connectors — catalog, instances (admin writes), syncs, CI push endpoint, push contracts. */
 import { Elysia, t } from "elysia";
-import { FINDING_CLASSES, type FindingClass } from "@agentic-sast/domain";
-import { discoverRepositories } from "@agentic-sast/ingestion/discovery";
+import { FINDING_CLASSES, type FindingClass } from "@agentic-security-review/domain";
+import { discoverRepositories } from "@agentic-security-review/ingestion/discovery";
 import { audit } from "../audit.ts";
 import type { Deps } from "../deps.ts";
 import { actorOf, deny, guard, isUuid, withAuth, type SetStatus } from "../http/context.ts";

@@ -1,4 +1,4 @@
-import { DISPOSITION_ACTIONS, SEVERITIES } from "@agentic-sast/domain";
+import { DISPOSITION_ACTIONS, SEVERITIES } from "@agentic-security-review/domain";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Lock, Plus, Power, Save, ShieldAlert, ShieldCheck, Trash2 } from "lucide-react";

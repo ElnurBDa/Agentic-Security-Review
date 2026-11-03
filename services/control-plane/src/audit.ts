@@ -1,6 +1,6 @@
 /** Append-only audit trail of consequential control-plane actions (who changed what, when). */
 import { desc } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
+import { db, schema } from "@agentic-security-review/ingestion/db";
 
 export async function audit(actor: string, action: string, targetType: string, targetId: string | null, detail: Record<string, unknown> = {}) {
   await db.insert(schema.auditEvent).values({ actor, action, targetType, targetId, detail });

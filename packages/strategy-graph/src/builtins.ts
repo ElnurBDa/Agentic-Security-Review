@@ -5,7 +5,7 @@
  *
  * Profiles are illustrative budgets (3,000 tokens and 15 seconds per call), not measurements.
  */
-import type { AgentRole, StrategyBadge } from "@agentic-sast/domain";
+import type { AgentRole, StrategyBadge } from "@agentic-security-review/domain";
 import { type CallRange, GRAPH_SCHEMA_VERSION, type GraphEdge, type GraphNode, type StrategyGraph } from "./types.ts";
 
 export interface BuiltinProfile {

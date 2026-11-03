@@ -1,5 +1,5 @@
 {
-  "name": "@agentic-sast/ingestion",
+  "name": "@agentic-security-review/ingestion",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -41,7 +41,7 @@
     "fflate": "^0.8.2",
     "minio": "^8.0.0",
     "postgres": "^3.4.0",
-    "@agentic-sast/domain": "workspace:*"
+    "@agentic-security-review/domain": "workspace:*"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.2",

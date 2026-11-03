@@ -21,10 +21,10 @@
  */
 import { hostname } from "node:os";
 import { randomUUID } from "node:crypto";
-import { findingDetail, verdictCapture, type VerdictInsert } from "@agentic-sast/ingestion/queries";
+import { findingDetail, verdictCapture, type VerdictInsert } from "@agentic-security-review/ingestion/queries";
 import {
   claimNextJob, finalizeJob, getJob, heartbeatJob, recoverExpiredJobs, type ExecOutcome, type Job,
-} from "@agentic-sast/ingestion/jobs";
+} from "@agentic-security-review/ingestion/jobs";
 import { adjudicateFinding, HUMAN_VERDICT_SKIP, resolveStrategyKey } from "../core/runner.ts";
 import { getStrategy } from "../strategies/index.ts";
 import { DEFAULT_CAPS } from "../core/models.ts";

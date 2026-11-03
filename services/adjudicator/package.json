@@ -1,5 +1,5 @@
 {
-  "name": "@agentic-sast/adjudicator",
+  "name": "@agentic-security-review/adjudicator",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,9 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@agentic-sast/ingestion": "workspace:*",
-    "@agentic-sast/domain": "workspace:*",
-    "@agentic-sast/strategy-graph": "workspace:*"
+    "@agentic-security-review/ingestion": "workspace:*",
+    "@agentic-security-review/domain": "workspace:*",
+    "@agentic-security-review/strategy-graph": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "latest",

@@ -11,7 +11,7 @@ Checks completed locally:
 - `bun --no-env-file run build`
 - `bun --no-env-file run test` with loopback access permitted for the spend-guard fixture
 - Gitleaks source-only scan: no leaks found
-- Docker build: `agentic-sast-public:review`
+- Docker build: `agentic-security-review:review`
 - Internal-host, credential-file, private-path and benchmark-marker search: no matches
 
 The test suite includes one intentionally skipped concurrency test when the local PGlite runtime

@@ -14,8 +14,8 @@
  */
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import type { ModelInfo } from "@agentic-sast/domain";
-import { db, schema } from "@agentic-sast/ingestion/db";
+import type { ModelInfo } from "@agentic-security-review/domain";
+import { db, schema } from "@agentic-security-review/ingestion/db";
 import { decrypt, encrypt, keyIdOf } from "../secrets/store.ts";
 import type { ModelAvailability } from "../models.ts";
 import type { ControlPlaneConfig } from "../config.ts";

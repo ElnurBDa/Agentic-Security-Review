@@ -31,7 +31,7 @@ services:
   control-plane:
     profiles: ["app"]
     build: .
-    image: agentic-sast:local
+    image: agentic-security-review:local
     depends_on:
       postgres:
         condition: service_healthy

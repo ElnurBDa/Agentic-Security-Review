@@ -5,8 +5,8 @@
  * shows when you click it). Review states reuse the analyst queue's definitions (findingConditions).
  */
 import { and, asc, count, desc, eq, exists, inArray, notExists, sql, type SQL } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { currentVerdict, findingConditions, legacySourceState, summarizeSourceState, type ReviewFilter } from "@agentic-sast/ingestion/queries";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { currentVerdict, findingConditions, legacySourceState, summarizeSourceState, type ReviewFilter } from "@agentic-security-review/ingestion/queries";
 
 const { finding, observation, tool, verdict, codeFlow, analysisJob, repository } = schema;
 

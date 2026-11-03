@@ -6,11 +6,11 @@
 import { hostname } from "node:os";
 import { randomUUID } from "node:crypto";
 import { and, eq, gte } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { isGraphStrategyKey } from "@agentic-sast/domain";
-import { enablePaidExecution, executeAssessment, startWorker, type Executor } from "@agentic-sast/adjudicator/jobs";
-import { registeredComposedKeys } from "@agentic-sast/adjudicator/composer";
-import { installSpendGuard } from "@agentic-sast/adjudicator/spend-guard";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { isGraphStrategyKey } from "@agentic-security-review/domain";
+import { enablePaidExecution, executeAssessment, startWorker, type Executor } from "@agentic-security-review/adjudicator/jobs";
+import { registeredComposedKeys } from "@agentic-security-review/adjudicator/composer";
+import { installSpendGuard } from "@agentic-security-review/adjudicator/spend-guard";
 import type { ControlPlaneConfig } from "./config.ts";
 import type { EventBus } from "./events/bus.ts";
 import type { SecretStore } from "./secrets/store.ts";

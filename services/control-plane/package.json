@@ -1,5 +1,5 @@
 {
-  "name": "@agentic-sast/control-plane",
+  "name": "@agentic-security-review/control-plane",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,10 +16,10 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@agentic-sast/adjudicator": "workspace:*",
-    "@agentic-sast/domain": "workspace:*",
-    "@agentic-sast/ingestion": "workspace:*",
-    "@agentic-sast/strategy-graph": "workspace:*",
+    "@agentic-security-review/adjudicator": "workspace:*",
+    "@agentic-security-review/domain": "workspace:*",
+    "@agentic-security-review/ingestion": "workspace:*",
+    "@agentic-security-review/strategy-graph": "workspace:*",
     "@elysiajs/swagger": "^1.1.0",
     "drizzle-orm": "^0.36.0",
     "elysia": "^1.1.0",

@@ -1,4 +1,4 @@
-import { BUILTIN_STRATEGIES, validateGraph } from "@agentic-sast/strategy-graph";
+import { BUILTIN_STRATEGIES, validateGraph } from "@agentic-security-review/strategy-graph";
 import { describe, expect, test } from "vitest";
 import { fromFlow, toFlow } from "./adapter";
 

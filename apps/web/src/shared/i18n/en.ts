@@ -14,12 +14,12 @@ import {
   RUN_MODE_LABEL,
   SEVERITY_LABEL,
   STRATEGY_STATUS_LABEL,
-} from "@agentic-sast/domain";
+} from "@agentic-security-review/domain";
 
 const titleCase = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 export const en = {
-  app: { name: "Agentic SAST", tagline: "Agentic triage for SAST & SCA findings" },
+  app: { name: "Agentic Security Review", tagline: "Agentic triage for SAST & SCA findings" },
   nav: {
     overview: "Overview",
     dashboard: "Dashboard",
@@ -341,6 +341,12 @@ export const en = {
       estimate: "Estimated from measured strategy costs",
       nothing: "Nothing to validate in this scope.",
     },
+  },
+  yaml: {
+    form: "Form",
+    graph: "Graph",
+    yaml: "YAML",
+    hint: "Edits apply when you Save — the structure is validated then.",
   },
   studio: {
     title: "Strategy Studio",

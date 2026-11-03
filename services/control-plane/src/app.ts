@@ -6,10 +6,10 @@
  */
 import { Elysia } from "elysia";
 import { swagger } from "@elysiajs/swagger";
-import { makeApp } from "@agentic-sast/ingestion";
-import { planAssessment } from "@agentic-sast/adjudicator/jobs";
-import { makeSourceEvidenceProvider } from "@agentic-sast/adjudicator/source-evidence";
-import { fixtureSourceClient } from "@agentic-sast/adjudicator/fixture";
+import { makeApp } from "@agentic-security-review/ingestion";
+import { planAssessment } from "@agentic-security-review/adjudicator/jobs";
+import { makeSourceEvidenceProvider } from "@agentic-security-review/adjudicator/source-evidence";
+import { fixtureSourceClient } from "@agentic-security-review/adjudicator/fixture";
 import type { ControlPlaneConfig } from "./config.ts";
 import type { Deps } from "./deps.ts";
 import { makeEventBus, type EventBus } from "./events/bus.ts";
@@ -47,7 +47,7 @@ export function makeControlPlane(deps: Deps) {
     .use(swagger({
       path: "/swagger",
       documentation: {
-        info: { title: "Agentic SAST — control plane", version: VERSION, description: "Connectors · Hypothesis Base · validation runs · strategy studio · disposition · dashboard. The analyst API (queue, workspace, decisions) is included." },
+        info: { title: "Agentic Security Review — control plane", version: VERSION, description: "Connectors · Hypothesis Base · validation runs · strategy studio · disposition · dashboard. The analyst API (queue, workspace, decisions) is included." },
         tags: [{ name: "live" }, { name: "connectors" }],
       },
     }))

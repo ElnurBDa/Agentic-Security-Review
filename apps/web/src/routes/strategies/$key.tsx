@@ -1,4 +1,4 @@
-import type { StrategyGraph } from "@agentic-sast/strategy-graph";
+import type { StrategyGraph } from "@agentic-security-review/strategy-graph";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Archive, ChevronLeft, Copy, FlaskConical, Rocket, Save, ShieldCheck } from "lucide-react";
@@ -6,10 +6,11 @@ import { lazy, Suspense, useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useCan } from "@/features/session/hooks";
+import { YamlPane } from "@/features/yaml/yaml-pane";
 import { api, errorMessage, unwrap } from "@/shared/api/client";
 import { qk } from "@/shared/api/keys";
 import { fmtDate, fmtPct } from "@/shared/lib/format";
-import { Badge, Button, Callout, Card, ErrorState, Skeleton } from "@/shared/ui";
+import { Badge, Button, Callout, Card, ErrorState, Segmented, Skeleton } from "@/shared/ui";
 
 const StrategyEditor = lazy(() => import("@/features/studio/editor").then((m) => ({ default: m.StrategyEditor })));
 
@@ -45,10 +46,27 @@ function StrategyPage() {
   const draft = useRef<StrategyGraph | null>(null);
   const [dirty, setDirty] = useState(false);
   const base = useRef<string | null>(null);
+  const [view, setView] = useState<"graph" | "yaml">("graph");
+  // Remount whichever view we switch INTO so it picks up edits made in the other one (both read draft.current).
+  const [nonce, setNonce] = useState(0);
+  const switchView = (v: "graph" | "yaml") => {
+    setNonce((n) => n + 1);
+    setView(v);
+  };
   const onChange = useCallback((g: StrategyGraph) => {
     base.current ??= shape(g);
     setDirty(shape(g) !== base.current);
     draft.current = g;
+  }, []);
+  const onYaml = useCallback((parsed: unknown) => {
+    const g = parsed as StrategyGraph;
+    if (!g || !Array.isArray(g.nodes) || !Array.isArray(g.edges)) return; // keep editing; the server validates on Save
+    draft.current = g;
+    try {
+      setDirty(shape(g) !== base.current);
+    } catch {
+      setDirty(true);
+    }
   }, []);
   const k = encodeURIComponent(key);
   const refresh = () => {
@@ -118,6 +136,7 @@ function StrategyPage() {
   const editable = !builtin && d.status === "draft" && can.analyze;
   const gate = d.benchmark ?? null;
   if (!draft.current) draft.current = graph;
+  base.current ??= shape(graph);
 
   return (
     <div className="space-y-4">
@@ -210,9 +229,32 @@ function StrategyPage() {
           <p className="mt-2 pl-8 text-xs text-subtle-foreground">{t("studio.gate.caveat")}</p>
         </Card>
       ) : null}
-      <Suspense fallback={<Skeleton className="h-[60vh]" />}>
-        <StrategyEditor key={`${d.key}:${d.version ?? 0}`} graph={graph} readOnly={!editable} onChange={editable ? onChange : undefined} />
-      </Suspense>
+      <Segmented<"graph" | "yaml">
+        value={view}
+        onValueChange={switchView}
+        options={[
+          { value: "graph", label: t("yaml.graph") },
+          { value: "yaml", label: t("yaml.yaml") },
+        ]}
+      />
+      {view === "graph" ? (
+        <Suspense fallback={<Skeleton className="h-[60vh]" />}>
+          <StrategyEditor
+            key={`${d.key}:${d.version ?? 0}:${nonce}`}
+            graph={draft.current ?? graph}
+            readOnly={!editable}
+            onChange={editable ? onChange : undefined}
+          />
+        </Suspense>
+      ) : (
+        <YamlPane
+          key={`${d.key}:${d.version ?? 0}:yaml:${nonce}`}
+          editable={editable}
+          value={draft.current ?? graph}
+          onValidChange={onYaml}
+          height="60vh"
+        />
+      )}
     </div>
   );
 }

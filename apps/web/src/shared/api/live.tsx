@@ -4,7 +4,7 @@
  * 500-job run does not trigger 500 refetches. The connection state drives the shell's live dot.
  */
 
-import type { EventTopic } from "@agentic-sast/domain";
+import type { EventTopic } from "@agentic-security-review/domain";
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 

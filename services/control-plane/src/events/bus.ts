@@ -5,8 +5,8 @@
  * through PGlite's own listen(); a LocalEventBus is available for unit tests.
  */
 import postgres from "postgres";
-import type { LiveEvent } from "@agentic-sast/domain";
-import { db } from "@agentic-sast/ingestion/db";
+import type { LiveEvent } from "@agentic-security-review/domain";
+import { db } from "@agentic-security-review/ingestion/db";
 
 export type Listener = (e: LiveEvent) => void;
 

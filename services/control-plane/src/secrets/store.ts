@@ -9,7 +9,7 @@
  */
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { and, eq } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
+import { db, schema } from "@agentic-security-review/ingestion/db";
 
 export interface SecretMeta { field: string; hint: string | null; updatedAt: Date; updatedBy: string }
 

@@ -1,6 +1,6 @@
 /**
  * The Strategy Studio canvas. Validation and the cost estimate run in the browser with the SAME
- * package the server re-validates with (@agentic-sast/strategy-graph), so feedback is instant and
+ * package the server re-validates with (@agentic-security-review/strategy-graph), so feedback is instant and
  * can never disagree with what the server accepts.
  */
 
@@ -11,7 +11,7 @@ import {
   PALETTE,
   type StrategyGraph,
   validateGraph,
-} from "@agentic-sast/strategy-graph";
+} from "@agentic-security-review/strategy-graph";
 import {
   addEdge,
   Background,

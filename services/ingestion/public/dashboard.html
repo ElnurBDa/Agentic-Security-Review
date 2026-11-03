@@ -1,15 +1,14 @@
 <!doctype html>
 <!--
-  Agentic SAST analyst UI. Lineage: Elnur Badalov's Phase-0 dashboard (4ea5269 — summary cards,
-  filterable findings table, detail drawer), restyled for hardening by 5422f0b, rewritten into the
-  analyst queue + finding workspace by 92f05c8; summary cards restored, scoped server-side, after
-  that rewrite. Plain HTML/JS, no build step (docs/analyst-workflow.md#frontend).
+  Agentic Security Review analyst UI: summary cards, filterable findings table, detail drawer, and the
+  analyst queue + finding workspace, scoped server-side. Plain HTML/JS, no build step
+  (docs/analyst-workflow.md#frontend).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Agentic SAST — Findings</title>
+<title>Agentic Security Review — Findings</title>
 <style>
   :root { --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#30363d; --fg:#e6edf3; --mut:#8b949e;
           --crit:#f85149; --high:#ff8c42; --med:#d29922; --low:#3fb950; --info:#58a6ff; --warn-bg:#d2992218; --bad-bg:#f8514918; --ok-bg:#3fb95018; }
@@ -78,7 +77,7 @@
 </style>
 </head>
 <body>
-<header><h1><a href="#/">Agentic SAST</a></h1><span class="mut">Findings &amp; analyst review</span><span class="who" id="who"></span></header>
+<header><h1><a href="#/">Agentic Security Review</a></h1><span class="mut">Findings &amp; analyst review</span><span class="who" id="who"></span></header>
 <div id="banner"></div>
 <div class="wrap" id="main"><div class="state">Loading…</div></div>
 <script src="/ui/jobs.js"></script>
@@ -146,7 +145,7 @@ function route() {
 // ─── queue ──────────────────────────────────────────────────────────────────
 let repos = null;
 async function renderQueue() {
-  document.title = 'Agentic SAST — Findings';
+  document.title = 'Agentic Security Review — Findings';
   if (!repos) { try { repos = await api('/api/repositories'); } catch (e) { repos = []; } }
   $('main').innerHTML = `
     <div class="cards" id="cards" aria-live="polite"></div>
@@ -236,7 +235,7 @@ async function openWorkspace(id, flash) {
     $('main').innerHTML = `<p class="back" onclick="location.hash='#/'">← Back to findings</p><div class="state err">${e.status === 403 ? 'You do not have access to this finding\'s repository.' : e.status === 404 ? 'Finding not found.' : 'Could not load the finding: ' + esc(e.message)}</div>`;
     return;
   }
-  document.title = `${w.finding.title} — Agentic SAST`;
+  document.title = `${w.finding.title} — Agentic Security Review`;
   const f = w.finding, r = w.repository;
   $('main').innerHTML = `
     <p class="back" onclick="location.hash='#/'">← Back to findings</p>

@@ -5,11 +5,11 @@
  * — by running the REAL pipeline (planner → jobs → worker → runner → disposition) on the offline mock.
  */
 import { eq, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { persistParsedScan } from "@agentic-sast/ingestion/pipeline";
-import { currentDatabaseName, patchRepositoryMetadata } from "@agentic-sast/ingestion/queries";
-import { DEMO_REPOS, demoProjectId, demoScans } from "@agentic-sast/adjudicator/demo";
-import { processOne } from "@agentic-sast/adjudicator/jobs";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { persistParsedScan } from "@agentic-security-review/ingestion/pipeline";
+import { currentDatabaseName, patchRepositoryMetadata } from "@agentic-security-review/ingestion/queries";
+import { DEMO_REPOS, demoProjectId, demoScans } from "@agentic-security-review/adjudicator/demo";
+import { processOne } from "@agentic-security-review/adjudicator/jobs";
 import type { ControlPlaneConfig } from "./config.ts";
 import type { SecretStore } from "./secrets/store.ts";
 import { seedPlaybooks } from "./playbooks/service.ts";
@@ -18,7 +18,7 @@ import { createConnector } from "./connectors/service.ts";
 import { createRun } from "./runs/service.ts";
 import { coordinateRuns, disposePending } from "./runs/coordinator.ts";
 import { createComposed, syncComposed } from "./strategies/service.ts";
-import { templateOf } from "@agentic-sast/strategy-graph";
+import { templateOf } from "@agentic-security-review/strategy-graph";
 
 export async function seedDefaults() {
   await seedPlaybooks();

@@ -7,8 +7,8 @@ import {
   type EvalCell, type EvalTruth,
 } from "../src/experiment/groundtruth.ts";
 import { disagreements, gtImport, gtSheet, truthTable } from "../src/experiment/gt-cli.ts";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { listEvalRuns, writeStrategyResult } from "@agentic-sast/ingestion/queries";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { listEvalRuns, writeStrategyResult } from "@agentic-security-review/ingestion/queries";
 
 describe("frozen tune/holdout split", () => {
   test("deterministic, and a whole (repo, category) group lands on one side", () => {

@@ -1,6 +1,6 @@
 /** Parameter inspector rendered generically from the node catalog's descriptors (a new param = no UI code). */
-import { AGENT_OUTCOMES, SEVERITIES } from "@agentic-sast/domain";
-import { BUILTIN_STRATEGIES, type GraphNode, NODE_KINDS_CATALOG, type ParamDescriptor } from "@agentic-sast/strategy-graph";
+import { AGENT_OUTCOMES, SEVERITIES } from "@agentic-security-review/domain";
+import { BUILTIN_STRATEGIES, type GraphNode, NODE_KINDS_CATALOG, type ParamDescriptor } from "@agentic-security-review/strategy-graph";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Checkbox, FieldHint, Input, Label, Select, Switch } from "@/shared/ui";

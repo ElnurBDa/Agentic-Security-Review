@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { estimateCost, expandStrategies, resolveStrategySpec } from "../src/experiment/variants.ts";
 import { runExperiment } from "../src/experiment/runner.ts";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { readBatch } from "@agentic-sast/ingestion/queries";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { readBatch } from "@agentic-security-review/ingestion/queries";
 
 describe("strategy variants for the held-out comparison", () => {
   test("S0–S4 aliases resolve to strategies + knobs", () => {

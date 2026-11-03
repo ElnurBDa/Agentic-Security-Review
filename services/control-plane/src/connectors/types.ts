@@ -4,7 +4,7 @@
  * their fields declaratively — the server validates against them and the web app renders the form
  * from them — so adding a scanner never touches the UI (design rule).
  */
-import type { ConnectorMode, FindingClass } from "@agentic-sast/domain";
+import type { ConnectorMode, FindingClass } from "@agentic-security-review/domain";
 
 export type FieldType = "text" | "url" | "number" | "boolean" | "select" | "secret" | "textarea" | "list";
 

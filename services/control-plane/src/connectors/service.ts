@@ -5,8 +5,8 @@
  */
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { canAccessRepo } from "@agentic-sast/ingestion/auth";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { canAccessRepo } from "@agentic-security-review/ingestion/auth";
 import type { SecretStore } from "../secrets/store.ts";
 import { isValidCron } from "./cron.ts";
 import { catalogEntry, definitionOf, secretFields, validateConfig } from "./definitions.ts";
@@ -86,6 +86,29 @@ async function applySecrets(d: ConnectorDefinition, connectorId: string, input: 
   }
 }
 
+/**
+ * Bridge the stored GitLab connector token into the process environment so the adjudicator's source
+ * client (evidence.ts `gitlabToken()` reads GITLAB_TOKEN / GITLAB_URL) can fetch code at the scanned
+ * revision. Without it a valid, UI-configured token sits unused in the secret store and every verdict
+ * falls back to scanner snippets (Inconclusive). `force` overwrites a value already in the env (right
+ * after an operator saves or rotates the token); boot hydration only fills an empty env, so an
+ * explicit GITLAB_TOKEN in the environment still wins. Returns true when the env was (re)set.
+ */
+export async function syncGitlabEnv(secrets: SecretStore, opts: { force?: boolean } = {}): Promise<boolean> {
+  if (!opts.force && process.env.GITLAB_TOKEN) return false;
+  if (!secrets.available) return false;
+  const [c] = await db.select().from(schema.connector)
+    .where(and(eq(schema.connector.definitionKey, "gitlab"), eq(schema.connector.enabled, true)))
+    .orderBy(desc(schema.connector.updatedAt)).limit(1);
+  if (!c) return false;
+  const token = await secrets.get(c.id, "token");
+  if (!token) return false;
+  process.env.GITLAB_TOKEN = token;
+  const base = (c.config as { baseUrl?: unknown }).baseUrl;
+  if (typeof base === "string" && base) process.env.GITLAB_URL = base;
+  return true;
+}
+
 /** A fresh CI ingest token (shown once). */
 function newIngestToken() {
   const token = `asast_ci_${randomBytes(24).toString("base64url")}`;
@@ -113,6 +136,7 @@ export async function createConnector(input: ConnectorInput, secrets: SecretStor
   }).onConflictDoNothing().returning();
   if (!row) throw new ConnectorError(`a connector named "${input.name}" already exists`, 409, "name");
   await applySecrets(d, row.id, input.secrets, secrets, actor);
+  if (d.key === "gitlab" && input.secrets?.token) await syncGitlabEnv(secrets, { force: true });
   return { connector: row, ingestToken: token?.token ?? null };
 }
 
@@ -128,6 +152,11 @@ export async function updateConnector(id: string, input: Partial<ConnectorInput>
   if (input.schedule !== undefined) set.schedule = checkSchedule(d, input.schedule);
   if (input.repoGrants !== undefined && d.capabilities.push) set.repoGrants = input.repoGrants;
   await applySecrets(d, id, input.secrets, secrets, actor);
+  // A GitLab token saved/cleared here takes effect immediately for in-process source fetching.
+  if (d.key === "gitlab" && input.secrets && "token" in input.secrets) {
+    if (input.secrets.token) await syncGitlabEnv(secrets, { force: true });
+    else delete process.env.GITLAB_TOKEN;
+  }
   try {
     const [row] = await db.update(schema.connector).set(set).where(eq(schema.connector.id, id)).returning();
     return row!;

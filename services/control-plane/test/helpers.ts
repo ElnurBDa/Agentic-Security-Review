@@ -1,5 +1,5 @@
 /** In-process control plane for tests: app.handle() (no socket), a local event bus, explicit auth. */
-import { hashToken, type AuthConfig } from "@agentic-sast/ingestion/auth";
+import { hashToken, type AuthConfig } from "@agentic-security-review/ingestion/auth";
 import { loadConfig, type ControlPlaneConfig } from "../src/config.ts";
 import { makeControlPlane, makeDeps } from "../src/app.ts";
 import { LocalEventBus } from "../src/events/bus.ts";

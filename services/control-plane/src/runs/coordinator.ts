@@ -7,8 +7,8 @@
  *   · applies the disposition policy to AI verdicts that have none yet (runs AND single assessments).
  */
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { computeMetrics } from "@agentic-sast/adjudicator/metrics";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { computeMetrics } from "@agentic-security-review/adjudicator/metrics";
 import type { SecretStore } from "../secrets/store.ts";
 import { applyToVerdict, pendingVerdicts } from "../disposition/service.ts";
 import { recordBenchmark } from "../strategies/service.ts";

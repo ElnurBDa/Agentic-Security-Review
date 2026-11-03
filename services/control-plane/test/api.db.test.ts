@@ -7,13 +7,13 @@
 import { beforeAll, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { eq } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { persistParsedScan } from "@agentic-sast/ingestion/pipeline";
-import { patchRepositoryMetadata } from "@agentic-sast/ingestion/queries";
-import { demoProjectId, demoScans } from "@agentic-sast/adjudicator/demo";
-import { processOne } from "@agentic-sast/adjudicator/jobs";
-import { linear, templateOf } from "@agentic-sast/strategy-graph";
-import { CSRF_HEADER, SESSION_COOKIE } from "@agentic-sast/ingestion/auth";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { persistParsedScan } from "@agentic-security-review/ingestion/pipeline";
+import { patchRepositoryMetadata } from "@agentic-security-review/ingestion/queries";
+import { demoProjectId, demoScans } from "@agentic-security-review/adjudicator/demo";
+import { processOne } from "@agentic-security-review/adjudicator/jobs";
+import { linear, templateOf } from "@agentic-security-review/strategy-graph";
+import { CSRF_HEADER, SESSION_COOKIE } from "@agentic-security-review/ingestion/auth";
 import { coordinateRuns, disposePending } from "../src/runs/coordinator.ts";
 import { makeTestPlane, testAuth, TOK } from "./helpers.ts";
 

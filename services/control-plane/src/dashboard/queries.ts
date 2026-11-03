@@ -4,8 +4,8 @@
  * numbers and every new experiment sit on one leaderboard.
  */
 import { desc, sql, type SQL } from "drizzle-orm";
-import { db, schema } from "@agentic-sast/ingestion/db";
-import { summarizeFindings } from "@agentic-sast/ingestion/queries";
+import { db, schema } from "@agentic-security-review/ingestion/db";
+import { summarizeFindings } from "@agentic-security-review/ingestion/queries";
 
 async function rows<T>(q: SQL): Promise<T[]> {
   const r = await db.execute(q);
