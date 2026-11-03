@@ -1,6 +1,7 @@
 # Synthetic UI screenshots
 
-Captured 2026-11-02 from `scripts/demo-preview.ts`, served on loopback port 3100.
+Captured 2026-11-03 from `scripts/demo-preview.ts`, served on loopback port 3100,
+under the Agentic Security Review branding (single consolidated environment banner).
 
 - Source data: authored `demo-dataset.ts` fixtures, six synthetic repositories.
 - Persistence: fresh ephemeral in-memory PGlite; no existing database or artifact store.
