@@ -97,9 +97,9 @@ export const en = {
     perFinding: "per finding",
   },
   banners: {
-    dev: "Local prototype — no authentication. Bound to 127.0.0.1.",
-    demo: "Demo data — synthetic repositories (fixtures), never a live scan.",
-    mock: "Mock execution — paid model providers are disabled on this server; runs use the offline mock and say so.",
+    dev: "local prototype, no authentication",
+    demo: "synthetic demo data",
+    mock: "mock execution (offline models)",
   },
   login: {
     title: "Sign in",
