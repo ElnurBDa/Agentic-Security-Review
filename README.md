@@ -5,6 +5,8 @@ persistent **Hypothesis Base**, validate them against source evidence, and give 
 cited **True Positive / False Positive / Inconclusive** assessment for review.
 
 A prototype for evidence-grounded triage with bounded model execution and human review.
+This first phase focuses on agentic review of existing scanner findings; deeper native
+static analysis is planned for a later phase.
 
 ![Dashboard with synthetic demo data](docs/img/public-demo/dashboard-dark.png)
 
@@ -67,5 +69,8 @@ The strategy cost profiles are illustrative estimates, not published benchmark r
 
 ## License
 
-A distribution license has not yet been selected. This candidate does not grant an open-source
-license; the copyright owner must choose one before publication.
+Licensed under the **GNU Affero General Public License v3.0** — see [LICENSE](LICENSE).
+Copyright © 2026 Elnur Badalov.
+
+AGPL-3.0 is a strong copyleft license: if you run a modified version to provide a network
+service, you must offer that service's users the corresponding source under the same terms.
